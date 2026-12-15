@@ -1,0 +1,32 @@
+{
+  "name": "elite-logistics-dispatch-tms",
+  "version": "1.0.0",
+  "description": "Ultra-Luxury Transportation Management System for Elite Logistics Dispatch LLC",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "app": "electron .",
+    "serve": "python -m http.server 4173"
+  },
+  "keywords": [
+    "tms",
+    "logistics",
+    "freight",
+    "dispatch",
+    "electron",
+    "app"
+  ],
+  "author": "Brian Christofer",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "@react-three/postprocessing": "^3.2.1",
+    "@types/three": "^0.186.0",
+    "gsap": "^3.15.0",
+    "lenis": "^1.3.27",
+    "lucide-react": "^1.59.0",
+    "tailwindcss": "^4.3.3",
+    "three": "^0.186.1"
+  }
+}

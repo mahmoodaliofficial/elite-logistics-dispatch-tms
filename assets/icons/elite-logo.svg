@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="100%" height="100%" class="elite-brand-svg" aria-label="Elite Logistics Dispatch Emblem">
+  <defs>
+    <!-- 24K Royal Gold Gradient -->
+    <linearGradient id="goldCore" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fffbeb" />
+      <stop offset="20%" stop-color="#fde047" />
+      <stop offset="45%" stop-color="#eab308" />
+      <stop offset="70%" stop-color="#ca8a04" />
+      <stop offset="90%" stop-color="#854d0e" />
+      <stop offset="100%" stop-color="#582a03" />
+    </linearGradient>
+
+    <!-- Beveled Light Gold Streak -->
+    <linearGradient id="goldBevelLight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+      <stop offset="35%" stop-color="#fef08a" stop-opacity="0.8" />
+      <stop offset="70%" stop-color="#d97706" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#78350f" stop-opacity="0.1" />
+    </linearGradient>
+
+    <!-- Deep Metallic Bronze-Gold Shadow -->
+    <linearGradient id="goldShadow" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#451a03" />
+      <stop offset="50%" stop-color="#78350f" />
+      <stop offset="100%" stop-color="#ca8a04" />
+    </linearGradient>
+
+    <!-- Wing Upper Feathers Left -->
+    <linearGradient id="wingFacetLeft" x1="0%" y1="0%" x2="100%" y2="80%">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="35%" stop-color="#eab308" />
+      <stop offset="75%" stop-color="#a16207" />
+      <stop offset="100%" stop-color="#451a03" />
+    </linearGradient>
+
+    <!-- Wing Upper Feathers Right -->
+    <linearGradient id="wingFacetRight" x1="100%" y1="0%" x2="0%" y2="80%">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="35%" stop-color="#eab308" />
+      <stop offset="75%" stop-color="#a16207" />
+      <stop offset="100%" stop-color="#451a03" />
+    </linearGradient>
+
+    <!-- Obsidian Carbon Fiber Shield Interior -->
+    <radialGradient id="shieldCarbon" cx="50%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#1e293b" />
+      <stop offset="50%" stop-color="#0f172a" />
+      <stop offset="85%" stop-color="#060913" />
+      <stop offset="100%" stop-color="#02040a" />
+    </radialGradient>
+
+    <!-- Soft Golden Atmospheric Glow Behind Wings -->
+    <radialGradient id="backAura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.35" />
+      <stop offset="45%" stop-color="#d97706" stop-opacity="0.15" />
+      <stop offset="80%" stop-color="#92400e" stop-opacity="0.04" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Glow Filter -->
+    <filter id="shieldBloom" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="3.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Ambient Radiant Backlight Glow -->
+  <circle cx="80" cy="80" r="74" fill="url(#backAura)" />
+
+  <!-- ===================================================================== -->
+  <!-- 1. MAJESTIC AERODYNAMIC WINGS (Coast-to-Coast Speed & Transit Power)   -->
+  <!-- ===================================================================== -->
+  <g id="crest-wings" filter="drop-shadow(0 4px 8px rgba(0,0,0,0.7))">
+    <!-- LEFT WING SPREAD -->
+    <!-- Top Feather Tip -->
+    <polygon points="80,48 40,20 18,24 50,44 80,56" fill="url(#wingFacetLeft)" />
+    <!-- Feather 2 -->
+    <polygon points="80,56 46,38 24,44 54,60 80,68" fill="url(#wingFacetLeft)" opacity="0.95" />
+    <!-- Feather 3 -->
+    <polygon points="80,68 50,54 32,60 58,74 80,80" fill="url(#wingFacetLeft)" opacity="0.9" />
+    <!-- Feather 4 -->
+    <polygon points="80,80 54,68 40,76 62,88 80,92" fill="url(#wingFacetLeft)" opacity="0.85" />
+
+    <!-- RIGHT WING SPREAD -->
+    <!-- Top Feather Tip -->
+    <polygon points="80,48 120,20 142,24 110,44 80,56" fill="url(#wingFacetRight)" />
+    <!-- Feather 2 -->
+    <polygon points="80,56 114,38 136,44 106,60 80,68" fill="url(#wingFacetRight)" opacity="0.95" />
+    <!-- Feather 3 -->
+    <polygon points="80,68 110,54 128,60 102,74 80,80" fill="url(#wingFacetRight)" opacity="0.9" />
+    <!-- Feather 4 -->
+    <polygon points="80,80 106,68 120,76 98,88 80,92" fill="url(#wingFacetRight)" opacity="0.85" />
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- 2. CENTRAL ROYAL HEXAGONAL SHIELD                                     -->
+  <!-- ===================================================================== -->
+  <!-- Outer Gold Armor Bevel -->
+  <polygon points="80,24 124,46 118,114 80,146 42,114 36,46" 
+           fill="url(#goldCore)" 
+           stroke="#fffbeb" 
+           stroke-width="1.2" 
+           filter="drop-shadow(0 8px 16px rgba(0,0,0,0.9))" />
+
+  <!-- Inner Gold Inset Frame -->
+  <polygon points="80,28 120,48 114,111 80,142 46,111 40,48" 
+           fill="#080d1a" 
+           stroke="url(#goldCore)" 
+           stroke-width="1.5" />
+
+  <!-- Deep Obsidian Onyx Shield Cavity -->
+  <polygon points="80,31 117,50 111,109 80,139 49,109 43,50" 
+           fill="url(#shieldCarbon)" />
+
+  <!-- Faceted Light Reflection (Left Bevel) -->
+  <polygon points="80,31 43,50 49,109 80,139" 
+           fill="url(#goldBevelLight)" 
+           opacity="0.1" />
+
+  <!-- Vertical Axis Center Seam -->
+  <line x1="80" y1="31" x2="80" y2="139" stroke="rgba(255,255,255,0.08)" stroke-width="1.2" />
+
+  <!-- ===================================================================== -->
+  <!-- 3. MONARCH LOGISTICS MONOGRAM (Dynamic Interlocking "EL" & Arrow)     -->
+  <!-- ===================================================================== -->
+  <g id="monogram-elite" transform="translate(80, 84)" filter="drop-shadow(0 3px 6px rgba(0,0,0,0.9))">
+    <!-- Vertical Gold Pillar of "E" & "L" -->
+    <path d="M -16,-34 L -6,-34 L -6,22 L -16,22 Z" fill="url(#goldCore)" />
+    <!-- Pillar highlight bevel -->
+    <path d="M -16,-34 L -13,-34 L -13,22 L -16,22 Z" fill="#ffffff" opacity="0.6" />
+
+    <!-- Top Wing Arm of 'E' -->
+    <path d="M -6,-34 L 18,-34 L 14,-25 L -6,-25 Z" fill="url(#goldCore)" />
+    <polygon points="18,-34 23,-29.5 14,-25" fill="#fef08a" />
+
+    <!-- Center Forward Speed Arrow / Chevron of 'E' -->
+    <path d="M -6,-10 L 12,-10 L 17,-5 L 12,0 L -6,0 Z" fill="url(#goldCore)" />
+    <polygon points="12,-10 20,-5 12,0" fill="#fffbeb" />
+
+    <!-- Lower Extended Platform Arm of 'L' -->
+    <path d="M -16,13 L 20,13 L 16,22 L -16,22 Z" fill="url(#goldCore)" />
+    <polygon points="20,13 25,17.5 16,22" fill="#fde047" />
+
+    <!-- Highway Speed Chevrons (Crossing Behind the Pillar) -->
+    <line x1="-24" y1="-5" x2="-18" y2="-5" stroke="#fde047" stroke-width="2.5" stroke-linecap="round" />
+    <line x1="-28" y1="3" x2="-20" y2="3" stroke="#eab308" stroke-width="2" stroke-linecap="round" />
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- 4. NORTH STAR APEX CREST (Precision Navigation & Guidance)            -->
+  <!-- ===================================================================== -->
+  <g id="apex-polaris" transform="translate(80, 39)">
+    <!-- 8-Point Diamond Star -->
+    <polygon points="0,-12 3,-3 12,0 3,3 0,12 -3,3 -12,0 -3,-3" fill="url(#goldCore)" />
+    <polygon points="0,-8 2,-2 8,0 2,2 0,8 -2,2 -8,0 -2,-2" fill="#ffffff" opacity="0.8" transform="rotate(45)" />
+    <circle cx="0" cy="0" r="1.8" fill="#ffffff" />
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- 5. THREE STARS TRIAD (Excellence • Speed • Reliability)                -->
+  <!-- ===================================================================== -->
+  <g id="stars-triad" fill="url(#goldCore)">
+    <!-- Center Star -->
+    <polygon points="80,123 81.8,127.5 86.5,127.5 82.7,130.3 84.2,134.8 80,132 75.8,134.8 77.3,130.3 73.5,127.5 78.2,127.5" />
+    <!-- Left Star -->
+    <polygon points="66,117 67.5,120.7 71.5,120.7 68.3,123 69.5,126.7 66,124.5 62.5,126.7 63.7,123 60.5,120.7 64.5,120.7" transform="scale(0.85) translate(12, 18)" />
+    <!-- Right Star -->
+    <polygon points="94,117 95.5,120.7 99.5,120.7 96.3,123 97.5,126.7 94,124.5 90.5,126.7 91.7,123 88.5,120.7 92.5,120.7" transform="scale(0.85) translate(16, 18)" />
+  </g>
+</svg>

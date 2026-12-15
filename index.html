@@ -1,0 +1,2244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elite Logistics Dispatch LLC — Premium TMS</title>
+  <link rel="icon" href="assets/icons/icon-192.png">
+  <script>
+    if (window.location.protocol.startsWith('http')) {
+      const ml = document.createElement('link');
+      ml.rel = 'manifest';
+      ml.href = 'manifest.json';
+      document.head.appendChild(ml);
+    }
+  </script>
+  <meta name="theme-color" content="#070a12">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter, Cinzel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tabler Icons CSS (CDN with local fallback) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+  <link rel="stylesheet" href="assets/vendor/tabler-icons.min.css">
+
+  <!-- Application Visual Design System with Cache Buster -->
+  <link rel="stylesheet" href="assets/css/styles.css?v=20.0">
+  <script>
+    if (window.location.protocol.startsWith('http') && 'serviceWorker' in navigator) {
+      try {
+        navigator.serviceWorker.getRegistrations().then(function(regs) {
+          for (let r of regs) r.unregister();
+        }).catch(function() {});
+      } catch (e) {}
+    }
+  </script>
+</head>
+<body class="luxury-body">
+
+  <!-- Fullscreen Golden Sparkles & Floating Dust Canvas -->
+  <canvas id="gold-dust-canvas"></canvas>
+
+  <div class="app-container">
+
+    <!-- ====================================================================
+         1. EXECUTIVE FIXED SIDEBAR NAVIGATION (240px)
+         ==================================================================== -->
+    <aside class="sidebar">
+      
+      <!-- 3D Gold Winged Crest & Company Identity -->
+      <div class="brand-section">
+        <div class="emblem-wrapper luxury-logo-wrapper">
+          <div class="emblem-aura"></div>
+          <img src="assets/icons/elite-logo.svg" alt="Elite Logistics Dispatch Emblem" class="luxury-brand-logo" />
+        </div>
+        <div class="brand-title">ELITE LOGISTICS</div>
+        <div class="brand-subtitle">DISPATCH LLC &bull; "YOUR ROAD. OUR MISSION."</div>
+      </div>
+
+      <!-- Navigation List -->
+      <nav class="nav-list">
+        <div class="nav-item">
+          <a class="nav-link active" data-tab="tab-dashboard" href="#tab-dashboard" title="Executive Command Center">
+            <i class="ti ti-layout-dashboard"></i>
+            <span>Dashboard</span>
+          </a>
+        </div>
+
+        <div class="nav-item">
+          <a class="nav-link" data-tab="tab-loads" href="#tab-loads" title="Fleet & Loads Board">
+            <i class="ti ti-truck"></i>
+            <span>Loads Board</span>
+          </a>
+        </div>
+
+        <div class="nav-item">
+          <a class="nav-link" data-tab="tab-load-form" href="#tab-load-form" title="Create New Load">
+            <i class="ti ti-square-plus"></i>
+            <span>+ New Load</span>
+          </a>
+        </div>
+
+        <div class="nav-item">
+          <a class="nav-link" data-tab="tab-records" href="#tab-records" title="Invoices & Carrier Accounts">
+            <i class="ti ti-file-invoice"></i>
+            <span>Invoices</span>
+          </a>
+        </div>
+
+        <div class="nav-item">
+          <a class="nav-link" data-tab="tab-create" href="#tab-create" title="Generate New Invoice">
+            <i class="ti ti-receipt"></i>
+            <span>+ New Invoice</span>
+          </a>
+        </div>
+
+        <div class="nav-item">
+          <a class="nav-link" data-tab="tab-notes" href="#tab-notes" title="Notepad & Client Requirements">
+            <i class="ti ti-notebook"></i>
+            <span>Notepad</span>
+          </a>
+        </div>
+
+        <div class="nav-item">
+          <a class="nav-link" data-tab="tab-email" href="#tab-email" title="Email Setup & Invoicing Engine">
+            <i class="ti ti-mail-cog"></i>
+            <span>Email Setup</span>
+          </a>
+        </div>
+
+        <div class="nav-item">
+          <a class="nav-link" data-tab="tab-mobile" href="#tab-mobile" title="Android Phone & Wi-Fi Access">
+            <i class="ti ti-device-mobile"></i>
+            <span>Mobile Access</span>
+          </a>
+        </div>
+
+        <div class="nav-item" style="margin-top: 6px;">
+          <a class="nav-link text-gold-bright" id="nav-load-master-data" href="javascript:void(0)" title="Load All 158 Real Loads & 20 Invoices">
+            <i class="ti ti-database-spark"></i>
+            <span>Load 158 Loads</span>
+          </a>
+        </div>
+
+        <div class="nav-spacer"></div>
+
+        <div class="nav-item">
+          <a class="nav-link" id="nav-export-backup" href="javascript:void(0)" title="Export Complete JSON Backup">
+            <i class="ti ti-database-export"></i>
+            <span>Export Backup</span>
+          </a>
+        </div>
+
+        <div class="nav-item">
+          <a class="nav-link" id="nav-import-backup" href="javascript:void(0)" title="Import Backup JSON File">
+            <i class="ti ti-database-import"></i>
+            <span>Import Backup</span>
+          </a>
+          <input type="file" id="input-import-backup" accept=".json" style="display: none;" />
+        </div>
+
+        <div class="nav-item">
+          <a class="nav-link" id="btn-sidebar-settings" href="javascript:void(0)" title="Cloud Database & Settings">
+            <i class="ti ti-cloud-cog"></i>
+            <span>Cloud Settings</span>
+          </a>
+        </div>
+      </nav>
+
+      <!-- Sidebar Footer Note with Auth Status & Lock Button -->
+      <div class="sidebar-footer">
+        <div class="dispatcher-profile-card">
+          <div class="dispatcher-avatar">
+            <i class="ti ti-shield-lock text-gold-bright"></i>
+          </div>
+          <div class="dispatcher-info">
+            <span class="dispatcher-name font-mono" id="current-user-name">Master Dispatcher</span>
+            <span class="dispatcher-role" id="current-user-role">OWNER · ACTIVE</span>
+          </div>
+          <button class="btn-lock-logout" id="btn-lock-session" title="Lock Workstation & Sign Out">
+            <i class="ti ti-logout"></i>
+            <span>Logout</span>
+          </button>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- ====================================================================
+         MAIN CONTENT AREA
+         ==================================================================== -->
+    <main class="main-content">
+
+      <!-- ==================================================================
+           TOP EXECUTIVE HEADER BAR
+           ================================================================== -->
+      <header class="top-header">
+        <div class="header-left">
+          <h1 class="header-title" id="header-page-title">Dashboard</h1>
+          <p class="header-subtitle" id="header-page-subtitle">Elite Logistics Dispatch LLC — operations overview</p>
+        </div>
+
+        <div class="header-right">
+          <!-- Live Global Cloud Sync Pill -->
+          <div class="global-sync-pill synced" id="global-sync-pill" title="Cloud Sync Engine Status">
+            <i class="ti ti-cloud-check"></i>
+            <span>Cloud sync engine active · Standby</span>
+          </div>
+
+          <!-- Quick Actions -->
+          <button class="btn btn-gold" id="btn-header-new-load" data-tab="tab-load-form">
+            <i class="ti ti-plus"></i>
+            <span>New load</span>
+          </button>
+
+          <button class="btn btn-outline-gold" id="btn-header-new-invoice" data-tab="tab-create">
+            <i class="ti ti-receipt"></i>
+            <span>New invoice</span>
+          </button>
+
+          <!-- Customize Dashboard -->
+          <button class="btn btn-sm btn-outline-gold" id="btn-header-customize-dash" title="Customize Executive Dashboard Layout">
+            <i class="ti ti-adjustments"></i>
+            <span>Customize</span>
+          </button>
+
+          <!-- 60FPS Performance Mode Toggle -->
+          <button class="btn btn-sm btn-outline-gold" id="btn-toggle-perf-mode" title="Toggle 60FPS Ultra-Smooth Mode (Zero Lag)">
+            <i class="ti ti-bolt text-gold-bright"></i>
+            <span id="perf-mode-label">60FPS Smooth</span>
+          </button>
+
+          <!-- Notification Bell -->
+          <button class="btn-icon-header" id="btn-header-bell" title="Notifications">
+            <i class="ti ti-bell"></i>
+            <span class="badge-counter" id="header-notif-badge" style="display: none;">0</span>
+          </button>
+
+          <!-- Settings Gear -->
+          <button class="btn-icon-header" id="btn-header-settings" title="Cloud Settings">
+            <i class="ti ti-settings"></i>
+          </button>
+
+          <!-- Active Dispatcher Profile & Logout Button (Always Visible) -->
+          <div class="header-user-profile" id="header-user-profile-wrap">
+            <div class="user-avatar-badge">
+              <i class="ti ti-user-check text-gold-bright"></i>
+            </div>
+            <div class="user-info-text">
+              <div class="header-user-name font-mono" id="header-user-name">Dispatcher</div>
+              <div class="header-user-status">ACTIVE SESSION</div>
+            </div>
+            <button class="btn-header-logout" id="btn-header-logout" title="Sign Out & Lock Workstation" type="button">
+              <i class="ti ti-logout"></i>
+              <span>Logout</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- ==================================================================
+           MODULE 1: Executive Dashboard (#tab-dashboard)
+           ================================================================== -->
+      <section class="page-tab-content active" id="tab-dashboard">
+        
+        <!-- Executive Dashboard Toolbar & Customizer Control -->
+        <div class="dashboard-toolbar glass-card" style="display: flex; align-items: center; justify-content: space-between; padding: 12px 20px; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; border-color: rgba(234, 179, 8, 0.25);">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <div style="width: 32px; height: 32px; border-radius: 8px; background: rgba(234, 179, 8, 0.15); border: 1px solid rgba(234, 179, 8, 0.3); display: flex; align-items: center; justify-content: center;">
+              <i class="ti ti-layout-dashboard text-gold-bright" style="font-size: 16px;"></i>
+            </div>
+            <div>
+              <div style="font-weight: 700; font-size: 14px; color: #fff; letter-spacing: 0.3px;">Executive Command Center</div>
+              <div style="font-size: 11px; color: var(--text-silver);">Real-Time Freight Telemetry & Custom Layout</div>
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <span class="badge-status in-transit" id="badge-dashboard-layout-status" style="font-size: 11px; padding: 4px 10px;">
+              <i class="ti ti-check"></i> Standard Layout
+            </span>
+            <button class="btn btn-sm btn-outline-gold" id="btn-customize-dashboard" type="button" title="Customize Dashboard Layout & Widgets">
+              <i class="ti ti-adjustments"></i>
+              <span>Customize Dashboard</span>
+            </button>
+            <button class="btn btn-sm btn-secondary" id="btn-quick-reset-dashboard" type="button" title="Reset Dashboard to Default View">
+              <i class="ti ti-rotate"></i>
+              <span>Reset</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Live US Freight Time Zones Strip -->
+        <div class="tz-strip" id="tz-strip-container"></div>
+
+        <!-- Live Freight Market Intelligence Ticker -->
+        <div class="market-rates-bar" id="market-rates-bar">
+          <div class="market-rate-item">
+            <span class="market-rate-title"><i class="ti ti-truck text-gold-bright"></i> Dry Van:</span>
+            <span class="market-rate-val font-mono" id="market-van-rate">$3.01 / mi</span>
+          </div>
+          <div class="market-rate-item">
+            <span class="market-rate-title"><i class="ti ti-snowflake text-gold-bright"></i> Reefer:</span>
+            <span class="market-rate-val font-mono" id="market-reefer-rate">$3.62 / mi</span>
+          </div>
+          <div class="market-rate-item">
+            <span class="market-rate-title"><i class="ti ti-flatbed text-gold-bright"></i> Flatbed:</span>
+            <span class="market-rate-val font-mono" id="market-flatbed-rate">$3.61 / mi</span>
+          </div>
+          <div class="market-rate-item">
+            <span class="market-rate-title"><i class="ti ti-gas-station text-gold-bright"></i> US Diesel Avg:</span>
+            <span class="market-rate-val font-mono" id="market-diesel-rate">$6.291 / gal</span>
+          </div>
+          <div class="market-rate-item" style="margin-left: auto;">
+            <span style="font-size: 11px; color: var(--text-muted);"><i class="ti ti-clock"></i> Market Index: <b id="market-asof-tag" class="text-gold-bright">Oct 14, 2026</b></span>
+            <button class="btn btn-sm btn-outline-gold" id="btn-edit-market-rates" type="button" style="padding: 2px 9px; font-size: 11px; margin-left: 12px;" title="Update DAT Market Spot Rates">
+              <i class="ti ti-edit"></i>
+              <span>Edit Rates</span>
+            </button>
+          </div>
+        </div>
+        
+        <!-- 1. Four Summary Frosted Glass Metric Cards -->
+        <div class="summary-grid" id="widget-summary-metrics">
+          
+          <div class="glass-card metric-card">
+            <span class="metric-label">Active Loads</span>
+            <div class="metric-value font-mono" id="metric-active-loads">0</div>
+            <div id="metric-active-sub" style="font-size: 11px; color: var(--text-muted); margin-top: 6px;">0 Booked · 0 In Transit</div>
+          </div>
+
+          <div class="glass-card metric-card">
+            <span class="metric-label">Total Loads</span>
+            <div class="metric-value font-mono" id="metric-total-loads">0</div>
+            <div style="font-size: 11px; color: var(--text-muted); margin-top: 6px;">All freight manifests audited</div>
+          </div>
+
+          <div class="glass-card metric-card">
+            <span class="metric-label">Total Invoices</span>
+            <div class="metric-value font-mono" id="metric-total-invoices">0</div>
+            <div id="metric-invoices-sub" style="font-size: 11px; color: var(--text-muted); margin-top: 6px;">0 Paid · 0 Pending</div>
+          </div>
+
+          <div class="glass-card metric-card" style="border-color: rgba(234, 179, 8, 0.45); box-shadow: 0 8px 32px rgba(234, 179, 8, 0.12);">
+            <span class="metric-label">Invoice Revenue</span>
+            <div class="metric-value revenue font-mono text-gold-glow" id="metric-invoice-revenue">$0.00</div>
+            <div style="font-size: 11px; color: var(--gold-light); margin-top: 6px;">Total earned dispatch fees (8%)</div>
+          </div>
+
+        </div>
+
+        <!-- 2. Dual Centerpiece: 3D Celestial Globe + Financial Analytics -->
+        <div class="analytics-grid" id="widget-analytics-grid">
+          
+          <!-- Left: 3D Celestial Interactive Freight Globe -->
+          <div class="glass-card analytics-card" id="widget-globe-card" style="position: relative; overflow: hidden; min-height: 480px;">
+            <div class="analytics-header" style="margin-bottom: 6px;">
+              <div>
+                <h3 class="analytics-title" style="display: flex; align-items: center; gap: 8px;">
+                  <i class="ti ti-world" style="color: var(--gold-primary);"></i>
+                  <span>Global Freight Corridors & Orbits</span>
+                </h3>
+                <p class="analytics-sub">Live US freight lanes & active carrier telemetry</p>
+              </div>
+              <div class="lang-selector-pill" id="btn-lang-selector" style="cursor: pointer;" title="Active Corridor Radar">
+                <i class="ti ti-radar" style="color: var(--gold-light);"></i>
+                <span style="font-size: 11px; font-weight: 600;">Active Radar</span>
+              </div>
+            </div>
+
+            <!-- 3D Three.js WebGL Container -->
+            <div id="globe-3d-canvas-container" style="width: 100%; height: 390px; position: relative;"></div>
+
+            <!-- Floating Glass Telemetry HUD Badges -->
+            <div style="position: absolute; top: 92px; left: 24px; background: rgba(12, 17, 29, 0.88); border: 1px solid rgba(234, 179, 8, 0.35); border-radius: 9999px; padding: 4px 12px; font-size: 11px; font-weight: 600; color: #34d399; backdrop-filter: blur(14px); display: flex; align-items: center; gap: 6px; box-shadow: 0 4px 14px rgba(0,0,0,0.7);">
+              <span style="width: 6px; height: 6px; background: #34d399; border-radius: 50%; box-shadow: 0 0 8px #34d399;"></span>
+              <span id="globe-badge-transit">0 Rolling In Transit</span>
+            </div>
+
+            <div style="position: absolute; top: 92px; right: 24px; background: rgba(12, 17, 29, 0.88); border: 1px solid rgba(234, 179, 8, 0.35); border-radius: 9999px; padding: 4px 12px; font-size: 11px; font-weight: 600; color: var(--gold-bright); backdrop-filter: blur(14px); display: flex; align-items: center; gap: 6px; box-shadow: 0 4px 14px rgba(0,0,0,0.7);">
+              <span style="width: 6px; height: 6px; background: var(--gold-bright); border-radius: 50%; box-shadow: 0 0 8px var(--gold-bright);"></span>
+              <span>99.4% On-Time SLA</span>
+            </div>
+
+            <div style="position: absolute; bottom: 16px; left: 24px; background: rgba(12, 17, 29, 0.88); border: 1px solid rgba(234, 179, 8, 0.35); border-radius: 9999px; padding: 4px 12px; font-size: 11px; font-weight: 600; color: #38bdf8; backdrop-filter: blur(14px); display: flex; align-items: center; gap: 6px; box-shadow: 0 4px 14px rgba(0,0,0,0.7);">
+              <span style="width: 6px; height: 6px; background: #38bdf8; border-radius: 50%;"></span>
+              <span>0 Open Cargo Claims</span>
+            </div>
+
+            <div style="position: absolute; bottom: 16px; right: 24px; background: rgba(12, 17, 29, 0.88); border: 1px solid rgba(234, 179, 8, 0.35); border-radius: 9999px; padding: 4px 12px; font-size: 11px; font-weight: 600; color: #c084fc; backdrop-filter: blur(14px); display: flex; align-items: center; gap: 6px; box-shadow: 0 4px 14px rgba(0,0,0,0.7);">
+              <span style="width: 6px; height: 6px; background: #c084fc; border-radius: 50%;"></span>
+              <span>920 Avg Route Miles</span>
+            </div>
+          </div>
+
+          <!-- Right: Analytics Column (Bar Chart + Concentric Donut) -->
+          <div id="widget-analytics-right-col" style="display: flex; flex-direction: column; gap: 20px;">
+            
+            <!-- Weekly Fees Bar Chart -->
+            <div class="glass-card analytics-card" id="widget-weekly-chart">
+              <div class="analytics-header">
+                <div>
+                  <h3 class="analytics-title">Weekly dispatch fees</h3>
+                  <p class="analytics-sub">Earned fees over the last 8 weeks (Week 1 – Week 8)</p>
+                </div>
+              </div>
+              <div id="weekly-bar-chart-container" class="chart-container"></div>
+            </div>
+
+            <!-- Loads By Status Donut Chart -->
+            <div class="glass-card analytics-card" id="widget-status-donut">
+              <div class="analytics-header">
+                <div>
+                  <h3 class="analytics-title">Loads by status</h3>
+                  <p class="analytics-sub" id="donut-distribution-sub">Current distribution of all 0 loads</p>
+                </div>
+              </div>
+              <div class="donut-section-wrapper">
+                <div class="donut-svg-container">
+                  <svg id="donut-concentric-svg" viewBox="0 0 190 190" width="160" height="160"></svg>
+                  <div class="donut-center-text">
+                    <span class="donut-total font-mono" id="donut-total-number">0</span>
+                    <span class="donut-sublabel">LOADS</span>
+                  </div>
+                </div>
+                <div class="donut-legend">
+                  <div class="donut-legend-item"><span class="legend-dot booked"></span><span id="legend-count-booked">Booked (0)</span></div>
+                  <div class="donut-legend-item"><span class="legend-dot transit"></span><span id="legend-count-transit">In transit (0)</span></div>
+                  <div class="donut-legend-item"><span class="legend-dot delivered"></span><span id="legend-count-delivered">Delivered (0)</span></div>
+                  <div class="donut-legend-item"><span class="legend-dot invoiced"></span><span id="legend-count-invoiced">Invoiced (0)</span></div>
+                  <div class="donut-legend-item"><span class="legend-dot paid"></span><span id="legend-count-paid">Paid (0)</span></div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- 3. Active Freight Manifest Table Card -->
+        <div class="glass-card" id="widget-active-manifest" style="margin-bottom: 28px; padding: 22px 24px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px;">
+            <div>
+              <h3 class="section-title" style="margin-bottom: 2px;">Active loads manifest</h3>
+              <p style="font-size: 12px; color: var(--text-silver);">Real-time dispatch tracking and milestone progress stepper</p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <span class="badge-status in-transit" style="font-size: 11px;"><i class="ti ti-activity"></i> Live Dispatch Stream</span>
+              <button class="btn btn-secondary btn-sm" data-tab="tab-loads">
+                <span>View all loads</span>
+                <i class="ti ti-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="luxury-table">
+              <thead>
+                <tr>
+                  <th>Route</th>
+                  <th>Manifest / Docs</th>
+                  <th>Load #</th>
+                  <th>Status</th>
+                  <th>Rate</th>
+                  <th>Fee</th>
+                  <th>Driver / Unit</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="dashboard-active-loads-tbody">
+                <!-- Rendered dynamically via App.renderDashboardActiveLoads() -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 4. Recent Invoices Issued Card -->
+        <div class="glass-card" id="widget-recent-invoices" style="padding: 22px 24px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px;">
+            <div>
+              <h3 class="section-title" style="margin-bottom: 2px;">Recent carrier invoices</h3>
+              <p style="font-size: 12px; color: var(--text-silver);">Latest billing records issued by Elite Logistics Dispatch LLC</p>
+            </div>
+            <button class="btn btn-secondary btn-sm" data-tab="tab-records">
+              <span>View all invoices</span>
+              <i class="ti ti-arrow-right"></i>
+            </button>
+          </div>
+
+          <div class="table-responsive">
+            <table class="luxury-table">
+              <thead>
+                <tr>
+                  <th>Invoice #</th>
+                  <th>Client Company</th>
+                  <th>Routes</th>
+                  <th>Subtotal</th>
+                  <th>Dispatch Fee</th>
+                  <th>Status</th>
+                  <th>Cloud Sync</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="dashboard-recent-invoices-tbody">
+                <!-- Rendered dynamically via App.renderDashboardRecentInvoices() -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Freight Intelligence: Weather Radar, Diesel Prices & RPM Calculator -->
+        <div class="intelligence-suite-grid" id="widget-intelligence-grid" style="margin-top: 28px; margin-bottom: 28px;">
+          
+          <!-- Row 1: Weather Radar & Regional Diesel Side-by-Side (2 Equal Columns) -->
+          <div class="intel-top-row" id="widget-intel-top-row">
+            
+            <!-- Column 1: Freight Corridors Weather Radar -->
+            <div class="glass-card analytics-card" id="widget-weather-card">
+              <div class="analytics-header">
+                <div>
+                  <h3 class="analytics-title" style="display: flex; align-items: center; gap: 8px;">
+                    <i class="ti ti-cloud-storm text-gold-bright"></i>
+                    <span>Freight Hubs Weather & Road Alerts</span>
+                  </h3>
+                  <p class="analytics-sub">Live corridor conditions · Open-Meteo Satellite Feed</p>
+                </div>
+                <button class="btn btn-sm btn-secondary" id="btn-refresh-weather" type="button" title="Refresh Live Weather">
+                  <i class="ti ti-refresh"></i>
+                </button>
+              </div>
+              <div class="wx-list-container" id="wx-hub-list">
+                <!-- Rendered via DispatchWidgets.loadWeather() -->
+              </div>
+            </div>
+
+            <!-- Column 2: Regional Diesel Fuel Index (U.S. EIA) -->
+            <div class="glass-card analytics-card" id="widget-diesel-card">
+              <div class="analytics-header">
+                <div>
+                  <h3 class="analytics-title" style="display: flex; align-items: center; gap: 8px;">
+                    <i class="ti ti-gas-station text-gold-bright"></i>
+                    <span>Retail Diesel Prices — USA Zones</span>
+                  </h3>
+                  <p class="analytics-sub" id="diesel-asof-label">Weekly retail diesel · Source: U.S. EIA</p>
+                </div>
+              </div>
+              <div class="diesel-zones-list" id="diesel-zones-list">
+                <!-- Rendered via DispatchWidgets.initDieselPrices() -->
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Row 2: RPM Profitability Calculator (Full Width Executive Cockpit - Zero Empty Space) -->
+          <div class="glass-card analytics-card" id="widget-rpm-card" style="margin-top: 20px;">
+            <div class="analytics-header" style="margin-bottom: 18px; flex-wrap: wrap; gap: 12px;">
+              <div>
+                <h3 class="analytics-title" style="display: flex; align-items: center; gap: 8px;">
+                  <i class="ti ti-calculator text-gold-bright"></i>
+                  <span>RPM Profitability & Load Viability Calculator</span>
+                </h3>
+                <p class="analytics-sub">Revenue per mile — evaluate load viability, loaded vs all-miles RPM & carrier net payout</p>
+              </div>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap;" class="rpm-preset-btns">
+                <button type="button" class="btn btn-sm btn-secondary" onclick="document.getElementById('rpm-input-fee').value=8; window.DispatchWidgets && window.DispatchWidgets.calcRPM();">8% Standard</button>
+                <button type="button" class="btn btn-sm btn-secondary" onclick="document.getElementById('rpm-input-fee').value=10; window.DispatchWidgets && window.DispatchWidgets.calcRPM();">10% Van</button>
+                <button type="button" class="btn btn-sm btn-secondary" onclick="document.getElementById('rpm-input-fee').value=12; window.DispatchWidgets && window.DispatchWidgets.calcRPM();">12% Reefer</button>
+                <button type="button" class="btn btn-sm btn-outline-gold" onclick="document.getElementById('rpm-input-rate').value=''; document.getElementById('rpm-input-loaded').value=''; document.getElementById('rpm-input-deadhead').value=''; window.DispatchWidgets && window.DispatchWidgets.calcRPM();">Reset</button>
+              </div>
+            </div>
+
+            <div class="rpm-cockpit-layout">
+              <!-- Left Column: Inputs -->
+              <div class="rpm-calc-grid">
+                <div class="form-group">
+                  <label class="form-label" style="font-size: 11px;">Gross Load Rate ($)</label>
+                  <input type="number" id="rpm-input-rate" class="form-input font-mono" placeholder="e.g. 2800" min="0" step="any" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" style="font-size: 11px;">Dispatch Fee (%)</label>
+                  <input type="number" id="rpm-input-fee" class="form-input font-mono" placeholder="8" min="0" max="30" step="0.5" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" style="font-size: 11px;">Loaded Route Miles</label>
+                  <input type="number" id="rpm-input-loaded" class="form-input font-mono" placeholder="e.g. 920" min="0" step="any" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" style="font-size: 11px;">Deadhead (Empty) Miles</label>
+                  <input type="number" id="rpm-input-deadhead" class="form-input font-mono" placeholder="e.g. 85" min="0" step="any" />
+                </div>
+              </div>
+
+              <!-- Right Column: Results -->
+              <div class="rpm-results-grid">
+                <div class="rpm-result-card">
+                  <div class="rpm-result-label">Loaded RPM</div>
+                  <div class="rpm-result-val font-mono text-gold-bright" id="rpm-out-loaded">$0.00 / mi</div>
+                  <div class="rpm-result-sub">Rate ÷ Loaded Miles</div>
+                </div>
+                <div class="rpm-result-card">
+                  <div class="rpm-result-label">All-Miles RPM (True)</div>
+                  <div class="rpm-result-val font-mono" id="rpm-out-all">$0.00 / mi</div>
+                  <div class="rpm-result-sub">Rate ÷ (Loaded + Deadhead)</div>
+                </div>
+                <div class="rpm-result-card">
+                  <div class="rpm-result-label">Dispatch Commission</div>
+                  <div class="rpm-result-val font-mono text-gold-glow" id="rpm-out-fee">$0.00</div>
+                  <div class="rpm-result-sub" id="rpm-fee-subnote">Applied at 8%</div>
+                </div>
+                <div class="rpm-result-card">
+                  <div class="rpm-result-label">Net Carrier Payout</div>
+                  <div class="rpm-result-val font-mono" id="rpm-out-net" style="color: #34d399;">$0.00</div>
+                  <div class="rpm-result-sub">Gross Rate - Fee</div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- ==================================================================
+           MODULE 2: New / Edit Load Form (#tab-load-form)
+           ================================================================== -->
+      <section class="page-tab-content" id="tab-load-form">
+        <form id="form-load">
+          <div class="form-grid">
+            
+            <!-- Left Column: Booking & Route Cards -->
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+              
+              <!-- 1. Booking Card -->
+              <div class="glass-card form-card">
+                <div class="form-card-title">
+                  <i class="ti ti-clipboard-list"></i>
+                  <span>Booking Parameters</span>
+                </div>
+                
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label class="form-label">Load # (Auto-Generated)</label>
+                    <input type="text" id="load-id" class="form-input font-mono" readonly />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Date Booked</label>
+                    <input type="date" id="load-booked-date" class="form-input" required />
+                  </div>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label class="form-label">Status</label>
+                    <select id="load-status" class="form-select">
+                      <option value="Booked">Booked</option>
+                      <option value="In transit">In transit</option>
+                      <option value="Delivered">Delivered</option>
+                      <option value="Invoiced">Invoiced</option>
+                      <option value="Paid">Paid</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Brokerage Name</label>
+                    <input type="text" id="load-broker-name" class="form-input" placeholder="e.g. Total Quality Logistics" required />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Broker Contact / Phone</label>
+                  <input type="text" id="load-broker-phone" class="form-input" placeholder="e.g. +1 (800) 555-0199 · Agent Dan" />
+                </div>
+              </div>
+
+              <!-- 2. Route & Rate Card -->
+              <div class="glass-card form-card">
+                <div class="form-card-title">
+                  <i class="ti ti-map-pin"></i>
+                  <span>Route, Dates & Compensation</span>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label class="form-label">Pickup (City, ST)</label>
+                    <input type="text" id="load-origin" class="form-input" placeholder="e.g. Chicago, IL" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Delivery (City, ST)</label>
+                    <input type="text" id="load-destination" class="form-input" placeholder="e.g. Dallas, TX" required />
+                  </div>
+                </div>
+
+                <div class="form-row-3">
+                  <div class="form-group">
+                    <label class="form-label">Pickup Date</label>
+                    <input type="date" id="load-pickup-date" class="form-input" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Delivery Date</label>
+                    <input type="date" id="load-delivery-date" class="form-input" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Driver / Truck (Optional)</label>
+                    <input type="text" id="load-driver" class="form-input" placeholder="e.g. Unit 14 — J. Cole" />
+                  </div>
+                </div>
+
+                <div class="form-row-3">
+                  <div class="form-group">
+                    <label class="form-label">Load Rate ($)</label>
+                    <input type="number" step="0.01" id="load-rate" class="form-input" placeholder="2400.00" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Dispatch Fee %</label>
+                    <input type="number" step="0.1" id="load-fee-percent" class="form-input" value="8" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Dispatch Fee ($)</label>
+                    <input type="text" id="load-fee-amount" class="form-input font-mono" readonly />
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Right Column: Document Vault & Invoice Linking -->
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+              
+              <!-- 3. Multi-Page Document Upload Card (IndexedDB) -->
+              <div class="glass-card form-card">
+                <div class="form-card-title">
+                  <i class="ti ti-files"></i>
+                  <span>Multi-Page Document Vault (IndexedDB)</span>
+                </div>
+                <p style="font-size: 11.5px; color: var(--text-silver); margin-bottom: 14px;">
+                  Documents are safely stored locally in <strong>IndexedDB</strong>, supporting multi-page PDF & image uploads without exceeding the 5MB browser quota.
+                </p>
+
+                <!-- Smart Rate Con Auto-Fill Scanner Banner -->
+                <div class="ratecon-banner">
+                  <div>
+                    <div style="font-weight: 700; font-size: 13px; color: var(--gold-bright); display: flex; align-items: center; gap: 6px;">
+                      <i class="ti ti-wand"></i> Smart Rate Con Auto-Fill Scanner
+                    </div>
+                    <div style="font-size: 11.5px; color: var(--text-silver); margin-top: 2px;">
+                      Upload or select a Rate Con PDF below — parser auto-extracts pickup, delivery, broker, phone/email, dates, and rate.
+                    </div>
+                  </div>
+                  <button type="button" class="btn btn-sm btn-gold" id="btn-autofill-ratecon">
+                    <i class="ti ti-file-search"></i>
+                    <span>Scan & Auto-Fill</span>
+                  </button>
+                </div>
+
+                <div class="doc-slots-grid">
+                  
+                  <!-- Slot 1: Rate Con -->
+                  <div class="doc-slot-card" id="doc-slot-rateCon">
+                    <div class="doc-slot-header">
+                      <span class="doc-slot-title">Rate Con</span>
+                      <i class="ti ti-file-certificate" style="color: var(--gold-light);"></i>
+                    </div>
+                    <input type="text" id="doc-ref-rateCon" class="form-input" style="font-size: 11px; padding: 4px 8px; margin-bottom: 8px;" placeholder="RC Ref #" />
+                    <div class="doc-upload-trigger" id="trigger-rateCon">
+                      <i class="ti ti-cloud-upload" style="font-size: 20px; color: var(--gold-bright);"></i>
+                      <div style="font-size: 10px; color: var(--text-silver); margin-top: 4px;">Click or Drag PDF/Image</div>
+                    </div>
+                    <input type="file" id="file-input-rateCon" multiple accept=".pdf,image/*" style="display: none;" />
+                    <div class="doc-pages-list" id="doc-pages-rateCon"></div>
+                  </div>
+
+                  <!-- Slot 2: POD -->
+                  <div class="doc-slot-card" id="doc-slot-pod">
+                    <div class="doc-slot-header">
+                      <span class="doc-slot-title">POD</span>
+                      <i class="ti ti-file-check" style="color: var(--status-delivered);"></i>
+                    </div>
+                    <input type="text" id="doc-ref-pod" class="form-input" style="font-size: 11px; padding: 4px 8px; margin-bottom: 8px;" placeholder="POD Ref #" />
+                    <div class="doc-upload-trigger" id="trigger-pod">
+                      <i class="ti ti-cloud-upload" style="font-size: 20px; color: var(--status-delivered);"></i>
+                      <div style="font-size: 10px; color: var(--text-silver); margin-top: 4px;">Click or Drag PDF/Image</div>
+                    </div>
+                    <input type="file" id="file-input-pod" multiple accept=".pdf,image/*" style="display: none;" />
+                    <div class="doc-pages-list" id="doc-pages-pod"></div>
+                  </div>
+
+                  <!-- Slot 3: BOL -->
+                  <div class="doc-slot-card" id="doc-slot-bol">
+                    <div class="doc-slot-header">
+                      <span class="doc-slot-title">BOL</span>
+                      <i class="ti ti-file-invoice" style="color: var(--status-booked);"></i>
+                    </div>
+                    <input type="text" id="doc-ref-bol" class="form-input" style="font-size: 11px; padding: 4px 8px; margin-bottom: 8px;" placeholder="BOL Ref #" />
+                    <div class="doc-upload-trigger" id="trigger-bol">
+                      <i class="ti ti-cloud-upload" style="font-size: 20px; color: var(--status-booked);"></i>
+                      <div style="font-size: 10px; color: var(--text-silver); margin-top: 4px;">Click or Drag PDF/Image</div>
+                    </div>
+                    <input type="file" id="file-input-bol" multiple accept=".pdf,image/*" style="display: none;" />
+                    <div class="doc-pages-list" id="doc-pages-bol"></div>
+                  </div>
+
+                </div>
+              </div>
+
+              <!-- 4. Linked Invoice & Notes -->
+              <div class="glass-card form-card">
+                <div class="form-card-title">
+                  <i class="ti ti-link"></i>
+                  <span>Billing Association & Notes</span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Invoice # this load was billed on</label>
+                  <input type="text" id="load-invoice-ref" class="form-input font-mono" placeholder="e.g. INV-0004" />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Dispatcher Notes</label>
+                  <textarea id="load-notes" class="form-textarea" rows="3" placeholder="Commodity, lumper fee notes, temperature requirements, etc."></textarea>
+                </div>
+
+                <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 14px;">
+                  <button type="button" class="btn-secondary" id="btn-clear-load-form">Clear Form</button>
+                  <button type="submit" class="btn-gold">
+                    <i class="ti ti-device-floppy"></i>
+                    <span>Save Load</span>
+                  </button>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </form>
+      </section>
+
+      <!-- ==================================================================
+           MODULE 6: Carrier Notes & Operations Dossier (#tab-notes)
+           ================================================================== -->
+      <section class="page-tab-content" id="tab-notes">
+        <div class="content-header-card">
+          <div class="content-header-left">
+            <h2 class="content-title">Notepad & Client Requirements</h2>
+            <p class="content-subtitle">Save each client's requirements — lanes, equipment, rates, timings, and operational dispatch notes.</p>
+          </div>
+          <div class="content-header-right">
+            <button class="btn btn-gold" id="btn-add-note">
+              <i class="ti ti-plus"></i>
+              <span>+ New Modal Note</span>
+            </button>
+            <button class="btn btn-outline-gold" id="btn-reload-kr-note">
+              <i class="ti ti-rotate-clockwise"></i>
+              <span>Reload Demo Dossier</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick-Add Notepad Card -->
+        <div class="glass-card form-card" style="margin-bottom: 24px; padding: 22px;">
+          <div class="form-card-title" style="margin-bottom: 14px;">
+            <i class="ti ti-pencil text-gold-bright"></i>
+            <span id="quick-note-title-heading">Add a Note / Client Requirements</span>
+          </div>
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label class="form-label">Client / Carrier</label>
+            <input type="text" id="quick-note-title" class="form-input" placeholder="e.g. Apex Freight Demo LLC" />
+          </div>
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label class="form-label">Requirements / Notes</label>
+            <textarea id="quick-note-text" class="form-textarea font-mono" rows="6" placeholder="e.g. Only TX-OK lanes - no-touch freight - needs $2.80+/mi - 53ft dry van - pays weekly via ACH..."></textarea>
+          </div>
+          <div style="display: flex; justify-content: flex-end; gap: 10px;">
+            <button type="button" class="btn btn-secondary" id="btn-quick-clear-note">
+              <i class="ti ti-refresh"></i> Clear
+            </button>
+            <button type="button" class="btn btn-gold" id="btn-quick-save-note">
+              <i class="ti ti-device-floppy"></i> Save Note
+            </button>
+          </div>
+        </div>
+
+        <!-- Notes Search & Filter Bar -->
+        <div class="search-filter-bar glass-card" style="margin-bottom: 20px;">
+          <div class="input-with-icon" style="flex: 1;">
+            <i class="ti ti-search input-icon-gold"></i>
+            <input type="text" id="notes-search-input" class="form-input" placeholder="Search carrier notes, drivers, phone numbers, MC#, DOT#..." />
+          </div>
+        </div>
+
+        <!-- Notes Cards Grid -->
+        <div class="notes-grid" id="notes-cards-container">
+          <!-- Rendered dynamically via App.renderNotes() -->
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           MODULE 6.5: Email Setup & SMTP Engine (#tab-email)
+           ==================================================================== -->
+      <section class="page-tab-content" id="tab-email">
+        <div class="content-header-card">
+          <div class="content-header-left">
+            <h2 class="content-title">Email Setup & Invoicing Engine</h2>
+            <p class="content-subtitle">Send invoices to clients in one click — from your own domain email or Gmail with bank wire remittance.</p>
+          </div>
+          <div class="content-header-right">
+            <button class="btn btn-gold" id="btn-save-email-settings-top">
+              <i class="ti ti-device-floppy"></i>
+              <span>Save Email Setup</span>
+            </button>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: minmax(320px, 460px) 1fr; gap: 24px; align-items: start;">
+          <!-- Card 1: SMTP Server Settings -->
+          <div class="glass-card form-card" style="padding: 24px;">
+            <div class="form-card-title" style="margin-bottom: 16px;">
+              <i class="ti ti-server-cog text-gold-bright"></i>
+              <span>Your Email (SMTP)</span>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 14px;">
+              <label class="form-label">Email Service Preset</label>
+              <select id="smtp-service-preset" class="form-select">
+                <option value="hostinger">Hostinger</option>
+                <option value="google">Google Workspace / Gmail</option>
+                <option value="m365">Microsoft 365 / Outlook</option>
+                <option value="zoho">Zoho Mail</option>
+                <option value="custom">Custom / Other (cPanel, Private Hosting)</option>
+              </select>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 12px; margin-bottom: 14px;">
+              <div class="form-group">
+                <label class="form-label">SMTP Server Host</label>
+                <input type="text" id="smtp-server-host" class="form-input font-mono" placeholder="smtp.hostinger.com" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Port</label>
+                <input type="number" id="smtp-server-port" class="form-input font-mono" placeholder="465" />
+              </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px;">
+              <div class="form-group">
+                <label class="form-label">Security</label>
+                <select id="smtp-security-mode" class="form-select">
+                  <option value="tls">SSL/TLS (Port 465)</option>
+                  <option value="starttls">STARTTLS (Port 587)</option>
+                  <option value="none">None (Insecure)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Sender Name</label>
+                <input type="text" id="smtp-sender-name" class="form-input" placeholder="Elite Logistics Dispatch LLC" />
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 14px;">
+              <label class="form-label">Email Address (Username)</label>
+              <input type="email" id="smtp-username-email" class="form-input font-mono" placeholder="accounts@example.com" />
+            </div>
+
+            <div class="form-group" style="margin-bottom: 16px;">
+              <label class="form-label">Password / App Password</label>
+              <input type="password" id="smtp-auth-password" class="form-input font-mono" placeholder="Stored on this computer only" autocomplete="new-password" />
+            </div>
+
+            <div style="font-size: 11px; color: var(--text-silver); background: rgba(255,255,255,0.03); border: 1px dashed rgba(255,255,255,0.1); border-radius: 8px; padding: 10px; line-height: 1.5;">
+              <i class="ti ti-shield-lock text-gold-bright"></i> Your mailbox password is saved <strong>locally on this computer only</strong>. It is never transmitted anywhere else.
+            </div>
+          </div>
+
+          <!-- Card 2: Email Template Builder -->
+          <div class="glass-card form-card" style="padding: 24px;">
+            <div class="form-card-title" style="margin-bottom: 16px;">
+              <i class="ti ti-file-text text-gold-bright"></i>
+              <span>Email Template (Auto-Populating)</span>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 14px;">
+              <label class="form-label">Subject</label>
+              <input type="text" id="email-tpl-subject" class="form-input font-mono" placeholder="Invoice {{invoice_num}} from Elite Logistics Dispatch LLC" />
+            </div>
+
+            <div class="form-group" style="margin-bottom: 14px;">
+              <label class="form-label">Message Body</label>
+              <textarea id="email-tpl-body" class="form-textarea font-mono" rows="15" style="font-size: 11.5px; line-height: 1.55;"></textarea>
+            </div>
+
+            <!-- Dynamic Variables Help Chips -->
+            <div style="margin-bottom: 18px;">
+              <div style="font-size: 11px; color: var(--text-silver); margin-bottom: 6px;">
+                <i class="ti ti-sparkles text-gold-bright"></i> Dynamic Variables (Auto-filled per invoice):
+              </div>
+              <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+                <span class="badge badge-subtle font-mono" style="cursor: pointer;" onclick="App.insertTemplateTag('{{invoice_num}}')">{{invoice_num}}</span>
+                <span class="badge badge-subtle font-mono" style="cursor: pointer;" onclick="App.insertTemplateTag('{{invoice_date}}')">{{invoice_date}}</span>
+                <span class="badge badge-subtle font-mono" style="cursor: pointer;" onclick="App.insertTemplateTag('{{due_date}}')">{{due_date}}</span>
+                <span class="badge badge-subtle font-mono" style="cursor: pointer;" onclick="App.insertTemplateTag('{{amount}}')">{{amount}}</span>
+                <span class="badge badge-subtle font-mono" style="cursor: pointer;" onclick="App.insertTemplateTag('{{client_company}}')">{{client_company}}</span>
+                <span class="badge badge-subtle font-mono" style="cursor: pointer;" onclick="App.insertTemplateTag('{{beneficiary}}')">{{beneficiary}}</span>
+                <span class="badge badge-subtle font-mono" style="cursor: pointer;" onclick="App.insertTemplateTag('{{bank_name}}')">{{bank_name}}</span>
+                <span class="badge badge-subtle font-mono" style="cursor: pointer;" onclick="App.insertTemplateTag('{{account_number}}')">{{account_number}}</span>
+                <span class="badge badge-subtle font-mono" style="cursor: pointer;" onclick="App.insertTemplateTag('{{routing}}')">{{routing}}</span>
+                <span class="badge badge-subtle font-mono" style="cursor: pointer;" onclick="App.insertTemplateTag('{{swift}}')">{{swift}}</span>
+              </div>
+            </div>
+
+            <div style="display: flex; justify-content: flex-end; gap: 10px;">
+              <button type="button" class="btn btn-secondary" id="btn-test-email-preview">
+                <i class="ti ti-eye"></i> Preview / Test Template
+              </button>
+              <button type="button" class="btn btn-outline-gold" id="btn-reset-email-template">
+                <i class="ti ti-rotate-clockwise"></i> Reset Default
+              </button>
+              <button type="button" class="btn btn-gold" id="btn-save-email-settings">
+                <i class="ti ti-device-floppy"></i> Save Email Setup
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           MODULE 7: Mobile Access Manager (#tab-mobile)
+           ==================================================================== -->
+      <section class="page-tab-content" id="tab-mobile">
+        <div class="content-header-card">
+          <div class="content-header-left">
+            <h2 class="content-title">Mobile Dispatch Access</h2>
+            <p class="content-subtitle">Connect your Android phone APK or browser via local Wi-Fi to manage loads and generate invoices on the go.</p>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: minmax(320px, 420px) 1fr; gap: 24px; align-items: start;">
+          <!-- QR Code & Connection Card -->
+          <div class="glass-card form-card" style="text-align: center; padding: 32px 24px;">
+            <div class="form-card-title" style="justify-content: center; margin-bottom: 6px;">
+              <i class="ti ti-qrcode text-gold-bright" style="font-size: 22px;"></i>
+              <span>Scan to Connect Phone</span>
+            </div>
+            <p style="font-size: 12px; color: var(--text-silver); margin-bottom: 20px;">
+              Point your phone camera or QR scanner at the screen to open the app on your mobile device.
+            </p>
+
+            <div style="background: #ffffff; border: 3px solid var(--gold-bright); border-radius: 14px; padding: 16px; display: inline-block; box-shadow: 0 10px 30px rgba(0,0,0,0.8), 0 0 20px rgba(234, 179, 8, 0.15); margin-bottom: 20px;">
+              <div id="mobile-qr-container" style="width: 200px; height: 200px; display: flex; align-items: center; justify-content: center; background: #ffffff;"></div>
+            </div>
+
+            <!-- Wi-Fi URL Bar -->
+            <div class="form-group" style="text-align: left; margin-bottom: 16px;">
+              <label class="form-label" style="font-size: 11px;">Local Wi-Fi Network Address</label>
+              <div style="display: flex; gap: 8px;">
+                <input type="text" id="mobile-url-input" class="form-input font-mono" value="http://192.168.0.103:4173" readonly />
+                <button type="button" class="btn btn-outline-gold" id="btn-copy-mobile-url" title="Copy Address">
+                  <i class="ti ti-copy"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- 6-Digit PIN Display -->
+            <div style="background: rgba(234, 179, 8, 0.1); border: 1px dashed rgba(234, 179, 8, 0.45); border-radius: 12px; padding: 14px; margin-top: 10px;">
+              <div style="font-size: 11px; color: var(--gold-light); margin-bottom: 4px;">6-Digit Mobile Security Access PIN:</div>
+              <div style="display: flex; align-items: center; justify-content: center; gap: 12px;">
+                <span class="font-mono text-gold-glow" id="mobile-access-pin-display" style="font-size: 28px; font-weight: 700; letter-spacing: 6px;">000000</span>
+                <button type="button" class="btn btn-sm btn-outline-gold" id="btn-copy-mobile-pin" title="Copy PIN">
+                  <i class="ti ti-copy"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step-by-Step Instructions Card -->
+          <div style="display: flex; flex-direction: column; gap: 16px;">
+            <div class="glass-card form-card">
+              <div class="form-card-title">
+                <i class="ti ti-info-circle text-gold-bright"></i>
+                <span>Phone Par Setup Karne Ka Tareeqa (Instructions)</span>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 16px; margin-top: 14px; font-size: 12.5px; line-height: 1.6; color: var(--text-silver);">
+                <div style="display: flex; gap: 12px; align-items: flex-start;">
+                  <div style="width: 26px; height: 26px; border-radius: 50%; background: var(--gold-gradient); color: #000; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 12px;">1</div>
+                  <div>
+                    <strong style="color: #fff;">Ek Hi Wi-Fi Par Connect Karein:</strong><br>
+                    Aapka laptop aur mobile phone dono ek hi Wi-Fi network par hone chahiye (ya phone ke mobile hotspot se laptop connect ho).
+                  </div>
+                </div>
+
+                <div style="display: flex; gap: 12px; align-items: flex-start;">
+                  <div style="width: 26px; height: 26px; border-radius: 50%; background: var(--gold-gradient); color: #000; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 12px;">2</div>
+                  <div>
+                    <strong style="color: #fff;">QR Code Scan Karein Ya Address Likhein:</strong><br>
+                    Phone ke camera se QR code scan karein ya browser mein <code class="font-mono text-gold-bright" id="mobile-instr-url">http://192.168.0.103:4173</code> open karein.
+                  </div>
+                </div>
+
+                <div style="display: flex; gap: 12px; align-items: flex-start;">
+                  <div style="width: 26px; height: 26px; border-radius: 50%; background: var(--gold-gradient); color: #000; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 12px;">3</div>
+                  <div>
+                    <strong style="color: #fff;">Security PIN Darj Karein:</strong><br>
+                    Phone screen par 6-digit PIN <strong class="font-mono text-gold-glow">000000</strong> enter karein. Bas! Phone laptop ke sath live connect ho jayega.
+                  </div>
+                </div>
+
+                <div style="display: flex; gap: 12px; align-items: flex-start;">
+                  <div style="width: 26px; height: 26px; border-radius: 50%; background: var(--gold-gradient); color: #000; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 12px;">4</div>
+                  <div>
+                    <strong style="color: #fff;">Real-Time Two-Way Sync:</strong><br>
+                    Phone se naya load ya document add karein to foran laptop par bhi show hoga, aur invoice PDF phone par download ho jayegi.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- APK Download Card -->
+            <div class="glass-card form-card" style="border-color: rgba(34, 197, 94, 0.4);">
+              <div class="form-card-title">
+                <i class="ti ti-brand-android text-emerald-400"></i>
+                <span>Android Standalone App (APK)</span>
+              </div>
+              <p style="font-size: 12px; color: var(--text-silver); margin-top: 6px;">
+                Agar aap phone par browser ki jagah direct Android App install karna chahte hain to Desktop folder mein mojood <strong style="color: #fff;">EliteDispatchManager.apk</strong> ko phone par transfer kar ke install karein.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           MODULE 3: Load Board & Landscape PDF Manifest (#tab-loads)
+           ================================================================== -->
+      <section class="page-tab-content" id="tab-loads">
+        
+        <!-- Filter & Action Bar -->
+        <div class="glass-card filter-bar">
+          <div class="filter-left">
+            <div class="search-input-wrapper">
+              <i class="ti ti-search"></i>
+              <input type="text" id="loads-search-input" class="form-input" placeholder="Search load #, broker, route, driver..." />
+            </div>
+
+            <select id="loads-status-filter" class="form-select" style="width: 170px;">
+              <option value="all">All Statuses</option>
+              <option value="Booked">Booked</option>
+              <option value="In transit">In transit</option>
+              <option value="Delivered">Delivered</option>
+              <option value="Invoiced">Invoiced</option>
+              <option value="Paid">Paid</option>
+            </select>
+
+            <span id="loads-board-count" style="font-size: 12.5px; color: var(--text-silver); font-weight: 600;">284 loads</span>
+          </div>
+
+          <div class="filter-right">
+            <button class="btn-outline-gold" id="btn-export-manifest-filtered" title="Generate multi-page landscape PDF for current filter">
+              <i class="ti ti-printer"></i>
+              <span>Export filtered</span>
+            </button>
+            <button class="btn-gold" id="btn-export-manifest-all" title="Generate multi-page landscape PDF for all loads">
+              <i class="ti ti-file-analytics"></i>
+              <span>Export all</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Loads Table -->
+        <div class="glass-card" style="padding: 16px;">
+          <div class="table-responsive">
+            <table class="luxury-table">
+              <thead>
+                <tr>
+                  <th>Load #</th>
+                  <th>Brokerage</th>
+                  <th>Freight Route</th>
+                  <th>Driver / Unit</th>
+                  <th>Gross Rate</th>
+                  <th>Dispatch Fee</th>
+                  <th>Status</th>
+                  <th>Docs</th>
+                  <th>Sync & Actions</th>
+                </tr>
+              </thead>
+              <tbody id="loads-board-tbody">
+                <!-- Rendered dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ==================================================================
+           MODULE 4A: Invoices Board (#tab-records)
+           ================================================================== -->
+      <section class="page-tab-content" id="tab-records">
+        
+        <!-- Filter Bar -->
+        <div class="glass-card filter-bar">
+          <div class="filter-left">
+            <div class="search-input-wrapper">
+              <i class="ti ti-search"></i>
+              <input type="text" id="invoices-search-input" class="form-input" placeholder="Search invoice #, carrier client, linked load..." />
+            </div>
+
+            <select id="invoices-status-filter" class="form-select" style="width: 170px;">
+              <option value="all">All Invoices</option>
+              <option value="Pending">Pending</option>
+              <option value="Paid">Paid</option>
+            </select>
+
+            <span id="invoices-board-count" style="font-size: 12.5px; color: var(--text-silver); font-weight: 600;">192 invoices</span>
+          </div>
+
+          <div class="filter-right">
+            <button class="btn-gold" onclick="App.switchTab('tab-create')">
+              <i class="ti ti-plus"></i>
+              <span>+ New Invoice</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Invoices Table -->
+        <div class="glass-card" style="padding: 16px;">
+          <div class="table-responsive">
+            <table class="luxury-table">
+              <thead>
+                <tr>
+                  <th>Invoice #</th>
+                  <th>Client Company</th>
+                  <th>Dates</th>
+                  <th>Routes</th>
+                  <th>Total Due (Fee)</th>
+                  <th>Status</th>
+                  <th>Cloud Sync</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="invoices-board-tbody">
+                <!-- Rendered dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ==================================================================
+           MODULE 4B: New Invoice Generator (#tab-create)
+           ================================================================== -->
+      <section class="page-tab-content" id="tab-create">
+        <form id="form-invoice">
+          <div class="invoice-builder-container">
+            
+            <!-- Left Column: Routes & Client Billing -->
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+              
+              <!-- 1. Client & Invoice Meta -->
+              <div class="glass-card form-card">
+                <div class="form-card-title">
+                  <i class="ti ti-user-check"></i>
+                  <span>Invoice Details & Client ("Bill To")</span>
+                </div>
+
+                <div class="form-row-3">
+                  <div class="form-group">
+                    <label class="form-label">Invoice #</label>
+                    <input type="text" id="inv-id" class="form-input font-mono" readonly />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Invoice Date</label>
+                    <input type="date" id="inv-date" class="form-input" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Payment Due Date</label>
+                    <input type="date" id="inv-due-date" class="form-input" required />
+                  </div>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label class="form-label">Client Company Name</label>
+                    <input type="text" id="inv-client-company" class="form-input" placeholder="e.g. Apex Interstate Express LLC" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Contact Person / AP</label>
+                    <input type="text" id="inv-client-contact" class="form-input" placeholder="e.g. Marcus Vance" />
+                  </div>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label class="form-label">Billing Address</label>
+                    <input type="text" id="inv-client-address" class="form-input" placeholder="e.g. 4500 Logistics Pkwy, Dallas, TX 75201" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Client Email</label>
+                    <input type="email" id="inv-client-email" class="form-input" placeholder="e.g. ap@apexexpress.com" />
+                  </div>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label class="form-label">Status</label>
+                    <select id="inv-status" class="form-select">
+                      <option value="Pending">Pending</option>
+                      <option value="Paid">Paid</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Linked Loads (Optional)</label>
+                    <input type="text" id="inv-linked-loads" class="form-input font-mono" placeholder="e.g. LD-0142, LD-0143" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- 2. Dynamic Multi-Route Builder -->
+              <div class="glass-card routes-builder-card">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
+                  <div class="form-card-title" style="margin-bottom: 0;">
+                    <i class="ti ti-route"></i>
+                    <span>Dynamic Multi-Route Builder</span>
+                  </div>
+                  <div style="display: flex; gap: 8px;">
+                    <button type="button" class="btn-secondary" id="btn-import-loads-to-invoice" style="font-size: 11.5px; padding: 6px 12px;">
+                      <i class="ti ti-truck-loading"></i>
+                      <span>Import from Loads</span>
+                    </button>
+                    <button type="button" class="btn-outline-gold" id="btn-add-route-row" style="font-size: 11.5px; padding: 6px 12px;">
+                      <i class="ti ti-plus"></i>
+                      <span>Add Route Row</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Dynamic Rows Container -->
+                <div id="routes-builder-list">
+                  <!-- Injected via App.renderRouteRows() -->
+                </div>
+
+                <!-- Total Due Banner -->
+                <div class="total-due-banner">
+                  <div>
+                    <div style="font-size: 11px; color: var(--text-silver);">SUBTOTAL GROSS FREIGHT: <strong id="inv-calc-subtotal" style="color: #fff;">$0.00</strong></div>
+                    <div class="total-due-label">Total Due (Dispatch Fee):</div>
+                  </div>
+                  <div class="total-due-amount font-mono text-gold-gradient" id="inv-calc-total-due">$0.00</div>
+                </div>
+
+                <div class="form-group" style="margin-top: 16px;">
+                  <label class="form-label">Invoice Notes</label>
+                  <textarea id="inv-notes" class="form-textarea" rows="2" placeholder="Wire transfer instructions, net terms, thank you message..."></textarea>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Right Column: Banking Details & Export -->
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+              
+              <!-- Pre-filled Company & Payment Defaults (Editable) -->
+              <div class="glass-card form-card">
+                <div class="form-card-title">
+                  <i class="ti ti-building-bank"></i>
+                  <span>Official Wire / ACH Payment Instructions</span>
+                </div>
+                <p style="font-size: 11.5px; color: var(--text-silver); margin-bottom: 12px;">
+                  These official banking details are automatically rendered onto every branded Letter-size PDF invoice.
+                </p>
+
+                <div class="bank-details-box">
+                  <div class="bank-row">
+                    <span class="bank-label">Issued By:</span>
+                    <span class="bank-val">Alex Morgan (Dispatch Dept)</span>
+                  </div>
+                  <div class="bank-row">
+                    <span class="bank-label">Bank Name:</span>
+                    <span class="bank-val">Demo Commercial Bank</span>
+                  </div>
+                  <div class="bank-row">
+                    <span class="bank-label">Beneficiary:</span>
+                    <span class="bank-val text-gold-bright">ELITE LOGISTICS DISPATCH LLC</span>
+                  </div>
+                  <div class="bank-row">
+                    <span class="bank-label">Account Number:</span>
+                    <span class="bank-val font-mono">0000000000</span>
+                  </div>
+                  <div class="bank-row">
+                    <span class="bank-label">Routing Number:</span>
+                    <span class="bank-val font-mono">000000000</span>
+                  </div>
+                  <div class="bank-row">
+                    <span class="bank-label">SWIFT / BIC:</span>
+                    <span class="bank-val font-mono">DEMOUS33</span>
+                  </div>
+                  <div class="bank-row">
+                    <span class="bank-label">Transfer Type:</span>
+                    <span class="bank-val">Local Transfer (Checking)</span>
+                  </div>
+                  <div class="bank-row" style="border-bottom: none;">
+                    <span class="bank-label">Bank Address:</span>
+                    <span class="bank-val" style="font-size: 11px;">89-16 Jamaica Ave, Woodhaven, NY 11421</span>
+                  </div>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 20px;">
+                  <button type="submit" class="btn-gold" style="justify-content: center; padding: 12px;">
+                    <i class="ti ti-file-download"></i>
+                    <span>Save & Export PDF Invoice</span>
+                  </button>
+                  <button type="button" class="btn-secondary" id="btn-save-invoice-only" style="justify-content: center;">
+                    <i class="ti ti-device-floppy"></i>
+                    <span>Save Invoice (No PDF)</span>
+                  </button>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- ====================================================================
+       EXECUTIVE SECURITY GATEKEEPER & DISPATCHER LOGIN PORTAL
+       ==================================================================== -->
+  <div class="modal-backdrop auth-gatekeeper-backdrop" id="modal-auth-gatekeeper">
+    <div class="glass-card auth-dialog">
+      
+      <!-- Brand Emblem Header -->
+      <div class="auth-header">
+        <div class="auth-emblem-wrap">
+          <div class="emblem-aura" style="width: 72px; height: 72px;"></div>
+          <div class="emblem-circle" style="width: 58px; height: 58px; border-width: 2px;">
+            <span class="emblem-letter text-gold-gradient" style="font-size: 26px;">E</span>
+          </div>
+        </div>
+        <h2 class="auth-title text-gold-gradient">Executive Access Control</h2>
+        <p class="auth-subtitle">Elite Logistics Dispatch LLC — Multi-Workstation Secure Gate</p>
+      </div>
+
+      <!-- Auth Tabs: Sign In / Register -->
+      <div class="auth-tabs-nav">
+        <button type="button" class="auth-tab-btn active" id="btn-auth-tab-login"><i class="ti ti-login"></i> Login / Sign In</button>
+        <button type="button" class="auth-tab-btn" id="btn-auth-tab-register">Register Workstation</button>
+      </div>
+
+      <!-- Sign In Form -->
+      <form id="form-auth-login" class="auth-form-view active">
+        <!-- Live Authentication Error Alert Banner -->
+        <div id="login-error-alert" style="display: none; background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.45); border-radius: 8px; padding: 10px 12px; margin-bottom: 14px; font-size: 11.5px; color: #fca5a5; line-height: 1.45; align-items: flex-start; gap: 8px;">
+          <i class="ti ti-alert-triangle" style="font-size: 16px; color: #ef4444; flex-shrink: 0; margin-top: 1px;"></i>
+          <span id="login-error-text"></span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" style="font-size: 11px;">Dispatcher Email / ID</label>
+          <div class="input-with-icon">
+            <i class="ti ti-user input-icon-gold"></i>
+            <input type="email" id="login-email" class="form-input" required placeholder="e.g. dispatch@example.com" autocomplete="email" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
+            <label class="form-label" style="font-size: 11px; margin-bottom: 0;">Security PIN / Password</label>
+            <span style="font-size: 10px; color: var(--gold-light);">Master PIN: 1234</span>
+          </div>
+          <div class="input-with-icon">
+            <i class="ti ti-key input-icon-gold"></i>
+            <input type="password" id="login-pin" class="form-input font-mono" placeholder="Enter 4-8 digit Security PIN" required />
+          </div>
+        </div>
+
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
+          <label style="display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--text-silver); cursor: pointer;">
+            <input type="checkbox" id="login-remember" checked />
+            <span>Keep session active for 30 days</span>
+          </label>
+          <a href="javascript:void(0)" id="link-forgot-password" style="font-size: 11.5px; color: var(--gold-bright); text-decoration: none; font-weight: 600;">Forgot Password?</a>
+        </div>
+
+        <button type="submit" class="btn-gold" style="width: 100%; justify-content: center; padding: 12px; font-weight: 700; font-size: 13px;">
+          <i class="ti ti-lock-open"></i>
+          <span>Login & Unlock TMS</span>
+        </button>
+
+        <div class="auth-footer-notice">
+          <i class="ti ti-shield-check" style="color: var(--gold-bright);"></i>
+          <span>Role-based workstation isolation. Unauthorized access is restricted.</span>
+        </div>
+      </form>
+
+      <!-- Register Workstation Form -->
+      <form id="form-auth-register" class="auth-form-view">
+        <!-- Registration Error Alert Banner -->
+        <div id="reg-error-alert" style="display: none; background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.45); border-radius: 8px; padding: 10px 12px; margin-bottom: 14px; font-size: 11.5px; color: #fca5a5; line-height: 1.45; align-items: flex-start; gap: 8px;">
+          <i class="ti ti-alert-triangle" style="font-size: 16px; color: #ef4444; flex-shrink: 0; margin-top: 1px;"></i>
+          <span id="reg-error-text"></span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" style="font-size: 11px;">Full Dispatcher Name</label>
+          <div class="input-with-icon">
+            <i class="ti ti-id input-icon-gold"></i>
+            <input type="text" id="reg-name" class="form-input" placeholder="e.g. Alex Morgan" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" style="font-size: 11px;">Workstation Email</label>
+          <div class="input-with-icon">
+            <i class="ti ti-mail input-icon-gold"></i>
+            <input type="email" id="reg-email" class="form-input" placeholder="alex@elitedispatch.com" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" style="font-size: 11px;">Create Security PIN</label>
+          <div class="input-with-icon">
+            <i class="ti ti-lock input-icon-gold"></i>
+            <input type="password" id="reg-pin" class="form-input font-mono" placeholder="4-8 digit numeric PIN" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" style="font-size: 11px;">Workstation Role</label>
+          <select id="reg-role" class="form-select">
+            <option value="Dispatcher">Dispatcher (Full Operations & Invoices)</option>
+            <option value="Viewer">Read-Only Viewer (Auditor Mode)</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn-gold" style="width: 100%; justify-content: center; padding: 12px; font-weight: 700; font-size: 13px; margin-top: 14px;">
+          <i class="ti ti-user-plus"></i>
+          <span>Create Dispatcher Profile</span>
+        </button>
+      </form>
+
+      <!-- Forgot Password & OTP Form View -->
+      <form id="form-auth-forgot" class="auth-form-view">
+        <div style="text-align: center; margin-bottom: 16px;">
+          <h3 style="font-size: 15px; color: #fff; margin-bottom: 4px;">Password Recovery via Gmail</h3>
+          <p style="font-size: 11.5px; color: var(--text-silver); line-height: 1.4;">
+            Enter your registered Gmail address. A 6-digit verification OTP will be generated to verify account ownership.
+          </p>
+        </div>
+
+        <div id="otp-step-1">
+          <div class="form-group">
+            <label class="form-label" style="font-size: 11px;">Registered Gmail Address</label>
+            <div class="input-with-icon">
+              <i class="ti ti-mail input-icon-gold"></i>
+              <input type="email" id="forgot-email" class="form-input" placeholder="e.g. dispatcher@example.com" required />
+            </div>
+          </div>
+          <button type="button" class="btn-gold" id="btn-send-otp" style="width: 100%; justify-content: center; padding: 11px; font-size: 12.5px; font-weight: 700;">
+            <i class="ti ti-send"></i>
+            <span>Send 6-Digit Verification OTP</span>
+          </button>
+        </div>
+
+        <div id="otp-step-2" style="display: none; margin-top: 14px;">
+          <div style="display: flex; align-items: center; gap: 10px; background: rgba(34, 197, 94, 0.12); border: 1px solid rgba(34, 197, 94, 0.35); border-radius: 8px; padding: 10px 14px; margin-bottom: 12px;">
+            <i class="ti ti-mail-check" style="color: #4ade80; font-size: 22px;"></i>
+            <div>
+              <div style="color: #fff; font-size: 12px; font-weight: 600;">Verification OTP Dispatched!</div>
+              <div id="otp-dispatched-msg" style="color: var(--text-silver); font-size: 10.5px;">Valid for 5 minutes.</div>
+            </div>
+          </div>
+
+          <!-- Live Verification Simulator Console Pill -->
+          <div style="background: rgba(234, 179, 8, 0.1); border: 1px dashed rgba(234, 179, 8, 0.45); border-radius: 8px; padding: 8px 12px; text-align: center; margin-bottom: 12px;">
+            <div style="font-size: 10.5px; color: var(--gold-light);">Active Gmail OTP Verification Code:</div>
+            <div class="font-mono text-gold-glow" id="otp-active-code-display" style="font-size: 22px; font-weight: 700; letter-spacing: 5px; margin-top: 2px;">849201</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" style="font-size: 11px;">Enter 6-Digit OTP Code</label>
+            <input type="text" id="input-otp-code" class="form-input font-mono" maxlength="6" placeholder="••••••" style="text-align: center; font-size: 18px; letter-spacing: 6px; font-weight: 700;" required />
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" style="font-size: 11px;">New Password / PIN</label>
+              <input type="password" id="input-new-pin-otp" class="form-input font-mono" placeholder="4+ characters" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" style="font-size: 11px;">Confirm Password</label>
+              <input type="password" id="input-confirm-pin-otp" class="form-input font-mono" placeholder="Re-enter password" required />
+            </div>
+          </div>
+
+          <button type="submit" class="btn-gold" style="width: 100%; justify-content: center; padding: 11px; font-size: 12.5px; margin-top: 6px; font-weight: 700;">
+            <i class="ti ti-check"></i>
+            <span>Verify OTP & Set New Password</span>
+          </button>
+        </div>
+
+        <div style="text-align: center; margin-top: 16px;">
+          <button type="button" id="btn-back-to-login" style="background: none; border: none; font-size: 11.5px; color: var(--gold-light); cursor: pointer;">
+            <i class="ti ti-arrow-left"></i> Return to Sign In
+          </button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+
+
+    <!-- ==================================================================
+         Settings & Cloud Architecture Modal
+         ================================================================== -->
+    <div class="modal-backdrop" id="modal-settings">
+    <div class="glass-card modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title">
+          <i class="ti ti-settings text-gold-bright"></i>
+          <span>Cloud Sync & TMS Architecture Settings</span>
+        </div>
+        <button class="modal-close"><i class="ti ti-x"></i></button>
+      </div>
+
+      <div style="display: flex; border-bottom: 1px solid rgba(255,255,255,0.08); padding: 0 24px;">
+        <button class="nav-link active" data-settings-tab="tab-settings-sync" style="border-radius: 0; border: none; border-bottom: 2px solid var(--gold-primary); padding: 12px 16px;">Cloud Database</button>
+        <button class="nav-link" data-settings-tab="tab-settings-security" style="border-radius: 0; border: none; padding: 12px 16px;">Security & Accounts</button>
+        <button class="nav-link" data-settings-tab="tab-settings-data" style="border-radius: 0; border: none; padding: 12px 16px;">Storage & Seed</button>
+      </div>
+
+      <div class="modal-body">
+        
+        <!-- Tab 1: Cloud Sync Provider -->
+        <div class="settings-subtab" id="tab-settings-sync">
+          <form id="form-cloud-settings">
+            
+            <div class="form-group">
+              <label class="form-label">Active Cloud Adapter</label>
+              <select id="setting-provider" class="form-select">
+                <option value="simulated">Simulated Cloud Engine (Default Zero-Latency UX)</option>
+                <option value="supabase">Supabase REST Cloud API (PostgreSQL)</option>
+                <option value="firebase">Firebase Realtime Database</option>
+                <option value="rest">Custom REST API Endpoint</option>
+              </select>
+              <span style="font-size: 11px; color: var(--text-muted); display: block; margin-top: 4px;">
+                Works seamlessly out of the box with intelligent fallback if no live database API key is configured.
+              </span>
+            </div>
+
+            <!-- Supabase Config -->
+            <div id="settings-group-supabase" style="display: none;">
+              <div class="form-group">
+                <label class="form-label">Supabase Project URL</label>
+                <input type="url" id="setting-supabase-url" class="form-input font-mono" placeholder="https://your-project.supabase.co" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Supabase Anon Key</label>
+                <input type="password" id="setting-supabase-key" class="form-input font-mono" placeholder="your-supabase-anon-key" />
+              </div>
+            </div>
+
+            <!-- Firebase Config -->
+            <div id="settings-group-firebase" style="display: none;">
+              <div class="form-group">
+                <label class="form-label">Firebase Database URL</label>
+                <input type="url" id="setting-firebase-url" class="form-input font-mono" placeholder="https://your-db.firebaseio.com" />
+              </div>
+            </div>
+
+            <!-- Custom REST Config -->
+            <div id="settings-group-rest" style="display: none;">
+              <div class="form-group">
+                <label class="form-label">Custom REST Sync URL</label>
+                <input type="url" id="setting-rest-url" class="form-input font-mono" placeholder="https://api.yourdomain.com/v1/sync" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Authorization Header</label>
+                <input type="text" id="setting-rest-auth" class="form-input font-mono" placeholder="Bearer your-secret-token" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Auto-Retry Interval (Seconds)</label>
+              <input type="number" id="setting-sync-interval" class="form-input" value="15" min="5" max="300" />
+            </div>
+
+            <div style="display: flex; gap: 10px; margin-top: 18px;">
+              <button type="button" class="btn-outline-gold" id="btn-test-cloud-connection">
+                <i class="ti ti-plug"></i>
+                <span>Test Connection</span>
+              </button>
+              <button type="button" class="btn-secondary" id="btn-force-sync-now">
+                <i class="ti ti-cloud-upload"></i>
+                <span>Upload To Cloud</span>
+              </button>
+              <button type="button" class="btn-outline-gold" id="btn-pull-cloud-now">
+                <i class="ti ti-cloud-download"></i>
+                <span>Pull & Merge From Cloud</span>
+              </button>
+            </div>
+
+            <div class="modal-footer" style="padding-left: 0; padding-right: 0; margin-top: 20px;">
+              <button type="button" class="btn-secondary" data-modal-close>Cancel</button>
+              <button type="submit" class="btn-gold">Save Settings</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Tab 3: Security & Multi-User Accounts -->
+        <div class="settings-subtab" id="tab-settings-security" style="display: none;">
+          <div style="background: rgba(234, 179, 8, 0.06); border: 1px solid rgba(234, 179, 8, 0.22); border-radius: 8px; padding: 14px; margin-bottom: 16px;">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
+              <i class="ti ti-shield-lock text-gold-bright" style="font-size: 18px;"></i>
+              <strong style="color: var(--gold-light); font-size: 13px;">Multi-User Workstation Isolation</strong>
+            </div>
+            <p style="font-size: 11.5px; color: var(--text-silver); line-height: 1.45; margin: 0;">
+              When sharing this app with a friend or team member, your dispatches and invoices remain completely locked behind your Security PIN. They cannot view your confidential manifests unless you provide your authorized credentials or they create their own separate profile.
+            </p>
+          </div>
+
+          <form id="form-change-pin" style="margin-bottom: 20px;">
+            <h4 style="font-size: 13px; color: #fff; margin-bottom: 12px;">Change Master Security PIN</h4>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" style="font-size: 11px;">Current PIN</label>
+                <input type="password" id="input-old-pin" class="form-input font-mono" placeholder="Default: 1234" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" style="font-size: 11px;">New PIN (4-8 digits)</label>
+                <input type="password" id="input-new-pin" class="form-input font-mono" placeholder="e.g. 9842" required />
+              </div>
+            </div>
+            <button type="submit" class="btn-outline-gold" style="font-size: 12px;">
+              <i class="ti ti-check"></i>
+              <span>Update Security PIN</span>
+            </button>
+          </form>
+
+          <h4 style="font-size: 13px; color: #fff; margin-bottom: 10px;">Registered Dispatcher Profiles</h4>
+          <div id="settings-accounts-list" style="display: flex; flex-direction: column; gap: 8px;">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- Tab 2: Data & Seed Management -->
+        <div class="settings-subtab" id="tab-settings-data" style="display: none;">
+          <p style="font-size: 13px; color: var(--text-silver); margin-bottom: 16px;">
+            Manage storage layers, reset database, or populate high-fidelity demo dataset matching the exact visual specifications.
+          </p>
+
+          <div style="background: rgba(234, 179, 8, 0.08); border: 1px solid rgba(234, 179, 8, 0.25); border-radius: 8px; padding: 14px; margin-bottom: 16px;">
+            <strong style="color: var(--gold-light); font-size: 13px;">Exact Screenshot Seed Data</strong>
+            <p style="font-size: 11.5px; color: var(--text-silver); margin: 6px 0 12px;">
+              Populates 284 loads, 192 invoices, 47 active loads, LD-0142 manifest strip, and $145,280.00 revenue.
+            </p>
+            <button type="button" class="btn-gold" id="btn-load-sample-data">
+              <i class="ti ti-database-import"></i>
+              <span>Load Sample Data</span>
+            </button>
+          </div>
+
+          <div style="background: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 8px; padding: 14px;">
+            <strong style="color: #f87171; font-size: 13px;">Danger Zone: Wipe All Local Records</strong>
+            <p style="font-size: 11.5px; color: var(--text-silver); margin: 6px 0 12px;">
+              Clears localStorage loads/invoices and IndexedDB multi-page document vaults.
+            </p>
+            <button type="button" class="btn-secondary" id="btn-clear-all-data" style="color: #f87171; border-color: rgba(239,68,68,0.4);">
+              <i class="ti ti-trash"></i>
+              <span>Clear All Local Data</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Document Preview Modal -->
+  <div class="modal-backdrop" id="modal-doc-preview">
+    <div class="glass-card modal-dialog" style="max-width: 800px;">
+      <div class="modal-header">
+        <div class="modal-title">
+          <i class="ti ti-file-search text-gold-bright"></i>
+          <span id="preview-doc-title">Document Preview</span>
+        </div>
+        <button class="modal-close"><i class="ti ti-x"></i></button>
+      </div>
+      <div class="modal-body" id="preview-doc-container" style="text-align: center;">
+        <!-- Injected dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Import Loads into Invoice Modal -->
+  <div class="modal-backdrop" id="modal-import-loads">
+    <div class="glass-card modal-dialog" style="max-width: 700px;">
+      <div class="modal-header">
+        <div class="modal-title">
+          <i class="ti ti-truck-loading text-gold-bright"></i>
+          <span>Import Loads into Invoice Routes</span>
+        </div>
+        <button class="modal-close"><i class="ti ti-x"></i></button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 12px; color: var(--text-silver); margin-bottom: 12px;">
+          Select delivered or active loads to automatically append as billing items with calculated dispatch fees.
+        </p>
+        <div id="import-loads-list" style="max-height: 320px; overflow-y: auto;">
+          <!-- Injected dynamically -->
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" data-modal-close>Cancel</button>
+        <button type="button" class="btn-gold" id="btn-confirm-import-loads">Import Selected</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notifications Drawer -->
+  <div class="glass-card notifications-drawer" id="notifications-drawer">
+    <div style="padding: 14px 18px; border-bottom: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; align-items: center;">
+      <strong style="font-size: 13px; color: var(--text-white);">System Notifications</strong>
+      <button onclick="DB.clearNotifications(); App.updateNotificationBadge();" style="background: none; border: none; font-size: 11px; color: var(--gold-light); cursor: pointer;">Clear All</button>
+    </div>
+    <div id="notifications-list">
+      <!-- Rendered dynamically -->
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       EMAIL INVOICE MODAL (#modal-email-invoice)
+       ==================================================================== -->
+  <div class="modal-backdrop" id="modal-email-invoice">
+    <div class="glass-card modal-content" style="max-width: 680px; width: 100%; padding: 28px;">
+      <div class="modal-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 14px;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <i class="ti ti-mail-forward text-gold-bright" style="font-size: 22px;"></i>
+          <h2 class="modal-title text-gold-gradient" style="font-size: 18px; margin: 0;">Email Dispatch Commission Invoice</h2>
+        </div>
+        <button class="btn-modal-close" id="btn-close-email-modal" type="button"><i class="ti ti-x"></i></button>
+      </div>
+
+      <form id="form-send-invoice-email">
+        <input type="hidden" id="email-inv-id" value="" />
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px;">
+          <div class="form-group">
+            <label class="form-label">To (Carrier / Billing Email)</label>
+            <input type="email" id="email-to-input" class="form-input" required placeholder="billing@example.com" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">CC (Accounts / Records)</label>
+            <input type="email" id="email-cc-input" class="form-input" value="accounting@example.com" placeholder="accounting@example.com" />
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 14px;">
+          <label class="form-label">Email Subject</label>
+          <input type="text" id="email-subject-input" class="form-input font-mono" required />
+        </div>
+
+        <div class="form-group" style="margin-bottom: 14px;">
+          <label class="form-label">Invoice Template Selection</label>
+          <select id="email-template-select" class="form-select">
+            <option value="standard">Standard Dispatch Settlement & Wire Instructions</option>
+            <option value="reminder">Payment Reminder & Bank Confirmation</option>
+            <option value="factoring">Factoring Notice & Delivery Proof Attached</option>
+          </select>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 20px;">
+          <label class="form-label">Email Body (Formatted Settlement & Wire Details)</label>
+          <textarea id="email-body-input" class="form-textarea font-mono" rows="12" style="font-size: 11.5px; line-height: 1.5;"></textarea>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 12px;">
+          <button type="button" class="btn-secondary" id="btn-copy-email-text">
+            <i class="ti ti-copy"></i>
+            <span>Copy Email Text</span>
+          </button>
+          <button type="button" class="btn-gold" id="btn-open-email-client">
+            <i class="ti ti-mail-share"></i>
+            <span>Open in Gmail / Mail App</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       CARRIER NOTE EDITOR MODAL (#modal-note-editor)
+       ==================================================================== -->
+  <div class="modal-backdrop" id="modal-note-editor">
+    <div class="glass-card modal-content" style="max-width: 600px; width: 100%; padding: 28px;">
+      <div class="modal-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 12px;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <i class="ti ti-note text-gold-bright" style="font-size: 20px;"></i>
+          <h2 class="modal-title text-gold-gradient" id="note-modal-title" style="font-size: 17px; margin: 0;">Add / Edit Carrier Dossier</h2>
+        </div>
+        <button class="btn-modal-close" id="btn-close-note-modal" type="button"><i class="ti ti-x"></i></button>
+      </div>
+
+      <form id="form-carrier-note">
+        <input type="hidden" id="note-edit-id" value="" />
+        <div class="form-group" style="margin-bottom: 14px;">
+          <label class="form-label">Carrier Company / Title</label>
+          <input type="text" id="note-title-input" class="form-input" required placeholder="e.g. Apex Freight Demo LLC" />
+        </div>
+
+        <div class="form-group" style="margin-bottom: 18px;">
+          <label class="form-label">Dossier Details (EIN, MC#, Drivers, Phone Numbers, Logins, Broker Direct Lines)</label>
+          <textarea id="note-text-input" class="form-textarea font-mono" rows="14" style="font-size: 12px; line-height: 1.5;" placeholder="Enter complete carrier dossier..."></textarea>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 12px;">
+          <button type="button" class="btn-secondary" id="btn-cancel-note">Cancel</button>
+          <button type="submit" class="btn-gold">
+            <i class="ti ti-device-floppy"></i>
+            <span>Save Carrier Dossier</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       DASHBOARD CUSTOMIZER MODAL (#modal-customize-dashboard)
+       ==================================================================== -->
+  <div class="modal-backdrop" id="modal-customize-dashboard">
+    <div class="glass-card modal-content" style="max-width: 720px; width: 100%; padding: 28px; max-height: 90vh; overflow-y: auto;">
+      <div class="modal-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 14px;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <div style="width: 36px; height: 36px; border-radius: 8px; background: rgba(234, 179, 8, 0.15); border: 1px solid rgba(234, 179, 8, 0.3); display: flex; align-items: center; justify-content: center;">
+            <i class="ti ti-adjustments text-gold-bright" style="font-size: 20px;"></i>
+          </div>
+          <div>
+            <h2 class="modal-title text-gold-gradient" style="font-size: 18px; margin: 0;">Customize Dashboard Layout</h2>
+            <p style="font-size: 11.5px; color: var(--text-silver); margin: 0;">Personalize visible telemetry widgets, charts, and operational controls</p>
+          </div>
+        </div>
+        <button class="btn-modal-close" id="btn-close-dash-custom-modal" type="button"><i class="ti ti-x"></i></button>
+      </div>
+
+      <form id="form-customize-dashboard">
+        <!-- Section 1: Live Telemetry & Visuals -->
+        <div style="margin-bottom: 20px;">
+          <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--gold-bright); margin-bottom: 10px; display: flex; align-items: center; gap: 6px;">
+            <i class="ti ti-radar"></i> Live Telemetry & Visuals
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            
+            <!-- Market Rates Bar -->
+            <div class="custom-widget-card">
+              <div class="custom-widget-icon"><i class="ti ti-chart-arrows"></i></div>
+              <div class="custom-widget-info">
+                <div class="custom-widget-title">Freight Market Rates Ticker</div>
+                <div class="custom-widget-desc">Benchmark national averages for Dry Van, Reefer, Flatbed ($/mi) and US Diesel Avg ($/gal).</div>
+              </div>
+              <label class="custom-switch">
+                <input type="checkbox" id="dash-pref-market-rates" checked />
+                <span class="switch-track"><span class="switch-thumb"></span></span>
+              </label>
+            </div>
+
+            <!-- 3D Celestial Globe -->
+            <div class="custom-widget-card">
+              <div class="custom-widget-icon"><i class="ti ti-world"></i></div>
+              <div class="custom-widget-info">
+                <div class="custom-widget-title">3D Celestial Earth Globe & Corridors</div>
+                <div class="custom-widget-desc">Holographic 3D WebGL rotating Earth globe with freight lane arcs, transit telemetry, and SLA HUD.</div>
+              </div>
+              <label class="custom-switch">
+                <input type="checkbox" id="dash-pref-globe" checked />
+                <span class="switch-track"><span class="switch-thumb"></span></span>
+              </label>
+            </div>
+
+            <!-- Floating Gold Dust Particles -->
+            <div class="custom-widget-card">
+              <div class="custom-widget-icon"><i class="ti ti-sparkles"></i></div>
+              <div class="custom-widget-info">
+                <div class="custom-widget-title">Ambient Gold Dust Particles</div>
+                <div class="custom-widget-desc">Luxury floating gold dust particle canvas background (toggle off for extreme low-power mode).</div>
+              </div>
+              <label class="custom-switch">
+                <input type="checkbox" id="dash-pref-dust-particles" checked />
+                <span class="switch-track"><span class="switch-thumb"></span></span>
+              </label>
+            </div>
+
+            <!-- Time Zones Live Strip -->
+            <div class="custom-widget-card">
+              <div class="custom-widget-icon"><i class="ti ti-clock"></i></div>
+              <div class="custom-widget-info">
+                <div class="custom-widget-title">US Freight Time Zones Live Clocks</div>
+                <div class="custom-widget-desc">7 US live clocks (Eastern, Central, Mountain, Pacific, Arizona, Alaska, Hawaii) with dates & seconds.</div>
+              </div>
+              <label class="custom-switch">
+                <input type="checkbox" id="dash-pref-timezones" checked />
+                <span class="switch-track"><span class="switch-thumb"></span></span>
+              </label>
+            </div>
+
+            <!-- Freight Hubs Weather -->
+            <div class="custom-widget-card">
+              <div class="custom-widget-icon"><i class="ti ti-cloud-storm"></i></div>
+              <div class="custom-widget-info">
+                <div class="custom-widget-title">Freight Hubs Weather & Storm Alerts</div>
+                <div class="custom-widget-desc">Live satellite weather radar for 8 major freight hubs (Chicago, Dallas, Atlanta, LA, Houston, etc.).</div>
+              </div>
+              <label class="custom-switch">
+                <input type="checkbox" id="dash-pref-weather" checked />
+                <span class="switch-track"><span class="switch-thumb"></span></span>
+              </label>
+            </div>
+
+            <!-- Regional Diesel Prices -->
+            <div class="custom-widget-card">
+              <div class="custom-widget-icon"><i class="ti ti-gas-station"></i></div>
+              <div class="custom-widget-info">
+                <div class="custom-widget-title">Diesel Fuel Index — USA Zones (U.S. EIA)</div>
+                <div class="custom-widget-desc">Weekly national retail diesel prices by PADD region with weekly price change indicators.</div>
+              </div>
+              <label class="custom-switch">
+                <input type="checkbox" id="dash-pref-diesel" checked />
+                <span class="switch-track"><span class="switch-thumb"></span></span>
+              </label>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Section 2: Financial & Operational Analytics -->
+        <div style="margin-bottom: 20px;">
+          <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--gold-bright); margin-bottom: 10px; display: flex; align-items: center; gap: 6px;">
+            <i class="ti ti-chart-bar"></i> Analytics & Financial Metrics
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            
+            <!-- Metric Summary Cards -->
+            <div class="custom-widget-card">
+              <div class="custom-widget-icon"><i class="ti ti-dashboard"></i></div>
+              <div class="custom-widget-info">
+                <div class="custom-widget-title">Executive Summary KPI Cards</div>
+                <div class="custom-widget-desc">Active loads, total audited manifests, total invoices issued, and realized dispatch revenue ($).</div>
+              </div>
+              <label class="custom-switch">
+                <input type="checkbox" id="dash-pref-metrics" checked />
+                <span class="switch-track"><span class="switch-thumb"></span></span>
+              </label>
+            </div>
+
+            <!-- Weekly Bar Chart -->
+            <div class="custom-widget-card">
+              <div class="custom-widget-icon"><i class="ti ti-chart-histogram"></i></div>
+              <div class="custom-widget-info">
+                <div class="custom-widget-title">Weekly Dispatch Fees Bar Chart</div>
+                <div class="custom-widget-desc">8-week historical fee performance analytics (Week 1 through Week 8).</div>
+              </div>
+              <label class="custom-switch">
+                <input type="checkbox" id="dash-pref-weekly-chart" checked />
+                <span class="switch-track"><span class="switch-thumb"></span></span>
+              </label>
+            </div>
+
+            <!-- Loads Status Donut -->
+            <div class="custom-widget-card">
+              <div class="custom-widget-icon"><i class="ti ti-chart-donut-3"></i></div>
+              <div class="custom-widget-info">
+                <div class="custom-widget-title">Loads by Status Donut Distribution</div>
+                <div class="custom-widget-desc">Concentric circular breakdown: Booked, In Transit, Delivered, Invoiced, and Paid loads.</div>
+              </div>
+              <label class="custom-switch">
+                <input type="checkbox" id="dash-pref-status-donut" checked />
+                <span class="switch-track"><span class="switch-thumb"></span></span>
+              </label>
+            </div>
+
+            <!-- RPM Profitability Calculator -->
+            <div class="custom-widget-card">
+              <div class="custom-widget-icon"><i class="ti ti-calculator"></i></div>
+              <div class="custom-widget-info">
+                <div class="custom-widget-title">RPM Profitability Calculator</div>
+                <div class="custom-widget-desc">Revenue per mile analyzer: loaded RPM, all-miles RPM with deadhead, and net carrier payout.</div>
+              </div>
+              <label class="custom-switch">
+                <input type="checkbox" id="dash-pref-rpm" checked />
+                <span class="switch-track"><span class="switch-thumb"></span></span>
+              </label>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Section 3: Manifest Stream & Ledger -->
+        <div style="margin-bottom: 20px;">
+          <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--gold-bright); margin-bottom: 10px; display: flex; align-items: center; gap: 6px;">
+            <i class="ti ti-table"></i> Dispatch Tables & Streams
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            
+            <!-- Active Manifest Table -->
+            <div class="custom-widget-card">
+              <div class="custom-widget-icon"><i class="ti ti-truck-loading"></i></div>
+              <div class="custom-widget-info">
+                <div class="custom-widget-title">Active Loads Manifest Stream</div>
+                <div class="custom-widget-desc">Live operational table showing current rolling loads, delivery steppers, documents, and driver units.</div>
+              </div>
+              <label class="custom-switch">
+                <input type="checkbox" id="dash-pref-active-manifest" checked />
+                <span class="switch-track"><span class="switch-thumb"></span></span>
+              </label>
+            </div>
+
+            <!-- Recent Invoices Table -->
+            <div class="custom-widget-card">
+              <div class="custom-widget-icon"><i class="ti ti-receipt-2"></i></div>
+              <div class="custom-widget-info">
+                <div class="custom-widget-title">Recent Carrier Invoices Ledger</div>
+                <div class="custom-widget-desc">Summary ledger of recently issued commission invoices with PDF download and email actions.</div>
+              </div>
+              <label class="custom-switch">
+                <input type="checkbox" id="dash-pref-recent-invoices" checked />
+                <span class="switch-track"><span class="switch-thumb"></span></span>
+              </label>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Section 4: Operational Defaults & Layout Density -->
+        <div style="margin-bottom: 24px; padding: 16px; background: rgba(15, 23, 42, 0.4); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px;">
+          <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--gold-bright); margin-bottom: 12px; display: flex; align-items: center; gap: 6px;">
+            <i class="ti ti-settings-dollar"></i> Dispatch Defaults & Layout Spacing
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+            <div>
+              <label class="form-label" style="font-size: 12px; margin-bottom: 6px;">Default Dispatch Fee (%)</label>
+              <div style="position: relative;">
+                <input type="number" id="custom-default-fee-pct" class="form-input font-mono" min="1" max="30" step="0.5" value="8" style="padding-right: 32px;" />
+                <span style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: var(--gold-bright); font-weight: 700;">%</span>
+              </div>
+              <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">Applied to all newly created loads and invoice route rows.</div>
+            </div>
+            <div>
+              <label class="form-label" style="font-size: 12px; margin-bottom: 6px;">Information Density</label>
+              <select id="custom-layout-density" class="form-select">
+                <option value="comfortable">Comfortable (Standard)</option>
+                <option value="compact">Compact (Tighter for Multi-Window)</option>
+              </select>
+              <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">Compact reduces vertical padding for high-density dispatch screens.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modal Actions Footer -->
+        <div style="display: flex; align-items: center; justify-content: space-between; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 18px;">
+          <button type="button" class="btn btn-secondary" id="btn-reset-dashboard-defaults">
+            <i class="ti ti-rotate"></i>
+            <span>Reset Factory Defaults</span>
+          </button>
+          <div style="display: flex; gap: 12px;">
+            <button type="button" class="btn btn-secondary" id="btn-cancel-dashboard-custom">Cancel</button>
+            <button type="submit" class="btn btn-gold" id="btn-save-dashboard-custom">
+              <i class="ti ti-device-floppy"></i>
+              <span>Save & Apply Customization</span>
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       EDIT MARKET RATES MODAL (#modal-edit-market-rates)
+       ==================================================================== -->
+  <div class="modal-backdrop" id="modal-edit-market-rates">
+    <div class="glass-card modal-content" style="max-width: 520px; width: 100%; padding: 26px;">
+      <div class="modal-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 12px;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <div style="width: 34px; height: 34px; border-radius: 8px; background: rgba(234, 179, 8, 0.15); border: 1px solid rgba(234, 179, 8, 0.3); display: flex; align-items: center; justify-content: center;">
+            <i class="ti ti-chart-arrows text-gold-bright" style="font-size: 18px;"></i>
+          </div>
+          <div>
+            <h2 class="modal-title text-gold-gradient" style="font-size: 17px; margin: 0;">Update Market Spot Rates</h2>
+            <p style="font-size: 11px; color: var(--text-silver); margin: 0;">Update national DAT benchmark averages ($/mi) and diesel ($/gal)</p>
+          </div>
+        </div>
+        <button class="btn-modal-close" id="btn-close-edit-mkt-modal" type="button"><i class="ti ti-x"></i></button>
+      </div>
+
+      <form id="form-edit-market-rates">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px;">
+          <div class="form-group">
+            <label class="form-label">Dry Van ($/mi)</label>
+            <input type="number" id="edit-mkt-van" class="form-input font-mono" step="0.01" min="0" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Reefer ($/mi)</label>
+            <input type="number" id="edit-mkt-reefer" class="form-input font-mono" step="0.01" min="0" required />
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px;">
+          <div class="form-group">
+            <label class="form-label">Flatbed ($/mi)</label>
+            <input type="number" id="edit-mkt-flatbed" class="form-input font-mono" step="0.01" min="0" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">US Diesel Avg ($/gal)</label>
+            <input type="number" id="edit-mkt-diesel" class="form-input font-mono" step="0.001" min="0" required />
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 20px;">
+          <label class="form-label">Market Index As-Of Date / Label</label>
+          <input type="text" id="edit-mkt-asof" class="form-input" placeholder="e.g. Oct 20, 2026" required />
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 12px; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 16px;">
+          <button type="button" class="btn btn-secondary" id="btn-cancel-edit-mkt">Cancel</button>
+          <button type="submit" class="btn btn-gold">
+            <i class="ti ti-device-floppy"></i>
+            <span>Save Market Rates</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- ====================================================================
+       SCRIPTS: jsPDF, autotable, db, cloudSync, pdfGenerator, app
+       ==================================================================== -->
+  <script src="assets/vendor/jspdf.umd.min.js"></script>
+  <script src="assets/vendor/jspdf.plugin.autotable.min.js"></script>
+  <!-- CDN fallbacks if local script fails -->
+  <script>
+    if (!window.jspdf) {
+      document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"><\/script>');
+      document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"><\/script>');
+    }
+  </script>
+
+  <script src="assets/vendor/qrcode.min.js"></script>
+  <script src="assets/vendor/three.min.js"></script>
+  <script src="assets/js/luxuryGlobe.js?v=22.0"></script>
+  <script src="assets/js/seedData.js?v=22.0"></script>
+  <script src="assets/js/cloudConfig.js?v=22.0"></script>
+  <script src="assets/js/db.js?v=22.0"></script>
+  <script src="assets/js/cloudSync.js?v=22.0"></script>
+  <script src="assets/vendor/pdf.min.js"></script>
+  <script src="assets/vendor/html2canvas.min.js"></script>
+  <script src="assets/js/rateconParser.js?v=23.0"></script>
+  <script src="assets/js/dispatchWidgets.js?v=23.0"></script>
+  <script src="assets/js/pdfGenerator.js?v=23.0"></script>
+  <script src="assets/js/app.js?v=23.0"></script>
+</body>
+</html>
